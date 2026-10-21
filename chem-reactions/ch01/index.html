@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthesis and Decomposition · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 1. Source: Types of Reactions slides 2–6. Plan: books/chem-reactions/chapters/ch01.md.
+const CHAPTER = { number: 1, title: 'Synthesis and Decomposition', minutes: 5, language: 'en', next: '../ch02/' };
+
+/* ---------- beats ---------- */
+const TYPES = [['Synthesis (combination)', 'A + B → AB', COL.nat], ['Decomposition', 'AB → A + B', COL.whole], ['Single replacement', 'A + BC → AC + B', COL.int],
+  ['Double replacement', 'AB + CD → AD + CB', COL.rat], ['Combustion', 'fuel + O₂ → CO₂ + H₂O', COL.irr]];
+
+const BEATS = [
+  ['intro', 'Five reaction types', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Types of Reactions · Chapter 1', ['Synthesis', 'and Decomposition'], 'building up and breaking down', SRC_RX);
+  }],
+  ['five', 'The five patterns', (m) => {
+    const p = panel(0);
+    TYPES.forEach(([name, pat, c], i) => {
+      const y = 190 + i * 128, g = G(p, { o: 0, x: -20 });
+      T(g, String(i + 1), { x: 250, y, size: 40, fill: c, weight: 700, anchor: 'middle' });
+      T(g, name, { x: 300, y, size: 38, weight: 600, fill: c });
+      T(g, pat, { x: 900, y, size: 46, font: CFONT });
+      tw(g, { o: i < 2 ? 1 : .55, x: 0 }, m('t' + (i + 1)), .6);
+    });
+  }],
+  ['synth', 'Synthesis: one product', (m) => {
+    const p = panel(0), tiles = G(p);
+    tx(p, 'Synthesis', 800, 120, .2, { size: 40, fill: COL.nat, anchor: 'middle', weight: 700 });
+    const mg1 = eTile(tiles, 'Mg', 300, 300, EC.metal, { o: 0 }), mg2 = eTile(tiles, 'Mg', 300, 460, EC.metal, { o: 0 });
+    const o1 = eTile(tiles, 'O', 540, 380, EC.O, { o: 0 }), o2 = eTile(tiles, 'O', 636, 380, EC.O, { o: 0 });
+    [mg1, mg2].forEach(t => show(t, m('mg')));
+    [o1, o2].forEach(t => show(t, m('mg', .6)));
+    hide(tx(tiles, '+', 420, 396, m('mg', .6), { size: 54, fill: COL.dim, anchor: 'middle' }), m('join', .4), .3);
+    const ar = path(tiles, 'M780 380H900M884 368L900 380L884 392', { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }); draw(ar, m('join'), .5);
+    tw(mg1, { x: 1112, y: 300 }, m('join', .4), 1.1); tw(o1, { x: 1208, y: 300 }, m('join', .4), 1.1);
+    tw(mg2, { x: 1112, y: 460 }, m('join', .7), 1.1); tw(o2, { x: 1208, y: 460 }, m('join', .7), 1.1);
+    hide(rxShow(p, '2Mg(s) + O2(g) → 2MgO(s)', 800, 640, m('eq'), { size: 60 }), m('more'), .4);
+    S.synRule = note(p, 'two or more reactants  →  only one product', m('rule'), 740, 800, 36);
+    hide(tiles, m('more'), .4);
+    hide(S.synRule, m('more'), .3);
+    tx(p, 'more synthesis reactions:', 800, 230, m('more', .2), { size: 28, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, '2Na(s) + Cl2(g) → 2NaCl(s)', 800, 330, m('more', .3), { size: 52 });
+    rxShow(p, 'SO3(g) + H2O(l) → H2SO4(aq)', 800, 450, m('cmp'), { size: 52 });
+    tx(p, 'compounds can combine too: still one product', 800, 530, m('cmp', .8), { size: 28, fill: COL.task, anchor: 'middle' });
+  }],
+  ['q1', 'Quick check', () => {}, { ask: done => quiz(LOW, [{
+    id: 'c-syn', prompt: ['Which reaction is a synthesis?'],
+    build: choice([[uf('3Ba(s) + N2(g) → Ba3N2(s)')], [uf('2HgO(s) → 2Hg(l) + O2(g)')], [uf('Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)')]], 0,
+      'Barium and nitrogen join into one product, barium nitride: synthesis.',
+      [null, 'One reactant splitting into two products is decomposition.', 'Zinc swaps into a compound and pushes hydrogen out: single replacement (next chapter).']),
+  }], done) }],
+  ['decomp', 'Decomposition: one reactant', (m) => {
+    const p = panel(0), tiles = G(p);
+    tx(p, 'Decomposition', 800, 120, .2, { size: 40, fill: COL.whole, anchor: 'middle', weight: 700 });
+    const u = [300, 460].map(y => [eTile(tiles, 'Hg', 300, y, EC.metal, { o: 0 }), eTile(tiles, 'O', 396, y, EC.O, { o: 0 })]);
+    u.flat().forEach(t => show(t, m('hgo')));
+    const ar = path(tiles, 'M640 380H760M744 368L760 380L744 392', { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }); draw(ar, m('split'), .5);
+    tx(tiles, 'heat', 700, 350, m('split'), { size: 26, fill: COL.task, anchor: 'middle' });
+    tw(u[0][0], { x: 960, y: 300 }, m('split', .5), 1.1); tw(u[1][0], { x: 960, y: 460 }, m('split', .5), 1.1);
+    tw(u[0][1], { x: 1250, y: 380 }, m('split', .9), 1.1); tw(u[1][1], { x: 1346, y: 380 }, m('split', .9), 1.1);
+    tx(tiles, '+', 1110, 396, m('split', 1.6), { size: 54, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, '2HgO(s) → 2Hg(l) + O2(g)', 800, 640, m('eq'), { size: 60 });
+    const rule = note(p, 'one substance  →  two or more simpler substances', m('rule'), 740, 800, 36);
+    hide(tiles, m('more'), .4); hide(rule, m('more'), .3);
+    tx(p, 'another decomposition:', 800, 260, m('more', .2), { size: 28, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, '2KClO3(s) → 2KCl(s) + 3O2(g)', 800, 380, m('more', .3), { size: 60 });
+  }],
+  ['q2', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, 'K2CO3(s) → K2O(s) + CO2(g)', 800, 330, .2, { size: 64 });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-dec', prompt: ['Classify this reaction.'],
+    build: choice([['Synthesis'], ['Decomposition']], 1, 'One reactant, potassium carbonate, breaks into two products: decomposition.',
+      ['Synthesis ends with one product. Here one reactant gives two products.']),
+  }], done) }],
+  ['tell', 'Count the formulas', (m) => {
+    const p = panel(0);
+    tx(p, 'count the formulas on each side of the arrow', 800, 130, m('count'), { size: 32, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, '2Na(s) + Cl2(g) → 2NaCl(s)', 640, 320, m('syn'), { size: 56 });
+    tx(p, '2 → 1', 1300, 320, m('syn', .6), { size: 48, fill: COL.nat, anchor: 'middle', weight: 700, font: CFONT });
+    tx(p, 'synthesis', 1300, 380, m('syn', .9), { size: 30, fill: COL.nat, anchor: 'middle', weight: 600 });
+    rxShow(p, '2HgO(s) → 2Hg(l) + O2(g)', 640, 560, m('dec'), { size: 56 });
+    tx(p, '1 → 2', 1300, 560, m('dec', .6), { size: 48, fill: COL.whole, anchor: 'middle', weight: 700, font: CFONT });
+    tx(p, 'decomposition', 1300, 620, m('dec', .9), { size: 30, fill: COL.whole, anchor: 'middle', weight: 600 });
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Five types: synthesis, decomposition, single, double, combustion.', 'w1'], ['Synthesis: two or more reactants → one product.', 'w2'],
+      ['Decomposition: one reactant → two or more products.', 'w3'], ['Count formulas on each side: many → 1 or 1 → many.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-classify', prompt: ['Classify each reaction as synthesis or decomposition.'],
+    build: grid([
+      { parts: [uf('2H2(g) + O2(g) → 2H2O(l)')], ans: ['syn'], why: 'Two reactants, one product (water): synthesis.' },
+      { parts: [uf('CaCO3(s) → CaO(s) + CO2(g)')], ans: ['dec'], why: 'One reactant breaks into two: decomposition.' },
+      { parts: [uf('4Fe(s) + 3O2(g) → 2Fe2O3(s)')], ans: ['syn'], why: 'Iron and oxygen make one product, iron(III) oxide: synthesis.' },
+      { parts: [uf('2SO3(g) → 2SO2(g) + O2(g)')], ans: ['dec'], why: 'One reactant, two products: decomposition.' },
+      { parts: [uf('2H2O2(l) → 2H2O(l) + O2(g)')], ans: ['dec'], why: 'Hydrogen peroxide splits into water and oxygen: decomposition.' },
+    ], [['syn', 'Synthesis', COL.nat], ['dec', 'Decomposition', COL.whole]], { multi: false, text: true }),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ionization Energy and Electronegativity · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 7. Source: Periodic Table Trends slides 8–18. Plan: books/chem-reactions/chapters/ch07.md.
+const CHAPTER = { number: 7, title: 'Ionization Energy and Electronegativity', minutes: 7, language: 'en' };
+
+/* ---------- chapter data: magnesium's ionization energies (kJ/mol), from the slides ---------- */
+const MG_IE = [['IE₁', 735], ['IE₂', 1445], ['IE₃', 7730]];
+const BASE = 720, KPX = 470 / 7730;
+
+/* ---------- helpers ---------- */
+// A bar that grows up from the baseline at t0.
+function bar(p, x, v, c, t0, label, key) {
+  const r = mk('rect', { x: x - 70, y: BASE, width: 140, height: 0, rx: 6, fill: c, 'fill-opacity': .35, stroke: c, 'stroke-width': 3 }, p);
+  const hh = v * KPX;
+  prog(q => { r.setAttribute('y', BASE - hh * q); r.setAttribute('height', hh * q); }, t0, 1.1);
+  tx(p, v.toLocaleString('en-US'), x, BASE - hh - 16, t0 + .9, { size: 34, fill: c, anchor: 'middle', weight: 700, font: CFONT });
+  tx(p, label, x, BASE + 44, t0, { size: 32, anchor: 'middle', font: CFONT });
+  tx(p, key, x, BASE + 80, t0, { size: 20, fill: COL.dim, anchor: 'middle' });
+}
+// Ring a landmark cell on a tableMap.
+function ringCell(p, tb, col, row, t0, c = COL.task) {
+  const [x, y] = tb.cell(col, row), e = mk('circle', { cx: x, cy: y, r: tb.c * .62, fill: 'none', stroke: c, 'stroke-width': 4 }, p);
+  put(e, { o: 0 }); show(e, t0);
+  return e;
+}
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Holding on to electrons', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Periodic Trends · Chapter 7', ['Ionization Energy', 'and Electronegativity'], 'how tightly an atom holds electrons', SRC_TR);
+  }],
+  ['ie', 'Ionization energy', (m) => {
+    const p = panel(0);
+    tx(p, 'ionization energy: the energy needed to remove an electron', 800, 110, .2, { size: 32, fill: COL.dim, anchor: 'middle' });
+    const na = bohr(p, 560, 440, 11, [2, 8, 0], 200, { label: 'Na' }); show(na, m('atom'));
+    const e = G(p, { x: 560, y: 240, o: 0 });
+    mk('circle', { r: 9, fill: COL.task }, e);
+    show(e, m('atom', .4)); pulse(e, m('atom', 1.2), 1.8);
+    rxArrow(p, 1000, 180, 760, 250, m('pull'), COL.int);
+    tx(p, '+ energy', 1010, 170, m('pull', .3), { size: 30, fill: COL.int, weight: 700 });
+    tw(e, { x: 1120, y: 340 }, m('pull', .8), 1.4);
+    tx(p, 'e⁻', 1150, 330, m('pull', 2), { size: 34, fill: COL.task, font: CFONT });
+    tx(p, '+', 760, 340, m('ion'), { size: 50, fill: COL.nat, weight: 700, anchor: 'middle' });
+    tx(p, 'Na⁺', 560, 750, m('ion', .4), { size: 36, fill: COL.nat, anchor: 'middle', font: CFONT, weight: 700 });
+    tx(p, 'X(g) + energy → X⁺(g) + e⁻', 1150, 560, m('eq'), { size: 40, anchor: 'middle', font: CFONT });
+  }],
+  ['mg', 'Removing more electrons', (m) => {
+    const p = panel(0);
+    tx(p, 'magnesium: ionization energies in kJ/mol', 800, 110, .2, { size: 32, fill: COL.dim, anchor: 'middle' });
+    path(p, `M440 ${BASE}H1160`, { stroke: COL.faint, 'stroke-width': 3 });
+    bar(p, 600, 735, COL.whole, m('ie1'), MG_IE[0][0], 'Mg → Mg⁺');
+    bar(p, 800, 1445, COL.whole, m('ie2'), MG_IE[1][0], 'Mg⁺ → Mg²⁺');
+    bar(p, 1000, 7730, COL.nat, m('ie3'), MG_IE[2][0], 'Mg²⁺ → Mg³⁺');
+    tx(p, 'core electron!', 1180, 300, m('why', 3), { size: 30, fill: COL.nat, weight: 700 });
+    tx(p, '2 valence electrons,', 1180, 350, m('why'), { size: 26, fill: COL.dim });
+    tx(p, 'then the core shell', 1180, 385, m('why', 1.5), { size: 26, fill: COL.dim });
+  }],
+  ['q1', 'Quick check', () => {
+    const p = panel(0);
+    tx(p, 'magnesium (kJ/mol)', 800, 220, .2, { size: 30, fill: COL.dim, anchor: 'middle' });
+    tx(p, 'IE₁ = 735     IE₂ = 1,445     IE₃ = 7,730', 800, 320, .3, { size: 52, anchor: 'middle', font: CFONT });
+  }, { ask: done => quiz(LOW, [{
+    id: 'c-jump', prompt: ['Why is magnesium’s third ionization energy so much bigger than the second?'],
+    build: choice([['The third electron comes from a core shell'], ['Magnesium has three valence electrons'], ['The nucleus loses a proton']], 0,
+      'Mg has only 2 valence electrons. The third is a core electron, held much more tightly.',
+      [null, 'Mg is in group 2: it has 2 valence electrons. That is why the third one is so hard.', 'Removing electrons never changes the nucleus.']),
+  }], done) }],
+  ['trend', 'The ionization trend', (m) => {
+    const p = panel(0), tb = tableMap(p, .2);
+    rxArrow(p, 440, 230, 1150, 230, m('across'), COL.task);
+    tx(p, 'ionization energy increases →', 1160, 200, m('across', .4), { size: 26, fill: COL.task, anchor: 'end', weight: 700 });
+    ringCell(p, tb, 1, 3, m('nacl'), COL.dim); ringCell(p, tb, 17, 3, m('nacl', 1.2), COL.task);
+    tx(p, 'Na: easier to remove', 440, 630, m('nacl', .4), { size: 28, fill: COL.dim, weight: 600 });
+    tx(p, 'Cl: harder to remove', 1160, 630, m('nacl', 1.4), { size: 28, fill: COL.task, anchor: 'end', weight: 600 });
+    rxArrow(p, 400, 270, 400, 545, m('down'), COL.whole);
+    tx(p, 'decreases', 380, 560, m('down', .4), { size: 26, fill: COL.whole, anchor: 'end', weight: 700 });
+    tx(p, 'outer electrons farther out → easier to remove', 800, 720, m('down', 1), { size: 28, fill: COL.whole, anchor: 'middle' });
+  }],
+  ['en', 'Electronegativity', (m) => {
+    const p = panel(0), tb = tableMap(p, .2);
+    tx(p, 'electronegativity: an atom’s pull on electrons', 800, 140, .2, { size: 30, fill: COL.dim, anchor: 'middle' });
+    rxArrow(p, 440, 230, 1150, 230, m('across'), COL.task);
+    tx(p, 'increases →', 1160, 200, m('across', .4), { size: 26, fill: COL.task, anchor: 'end', weight: 700 });
+    rxArrow(p, 400, 270, 400, 545, m('down'), COL.whole);
+    tx(p, 'decreases', 380, 560, m('down', .4), { size: 26, fill: COL.whole, anchor: 'end', weight: 700 });
+    ringCell(p, tb, 17, 2, m('f'), COL.good);
+    tx(p, 'F: the most electronegative element', 800, 640, m('f', .4), { size: 30, fill: COL.good, anchor: 'middle', weight: 700 });
+    tx(p, 'electron affinity follows the same pattern', 800, 700, m('ea'), { size: 26, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['all', 'Opposite trends', (m) => {
+    const p = panel(0);
+    const L = miniTable(p, 180, 300, 26, { o: 0 }), R = miniTable(p, 950, 300, 26, { o: 0 });
+    show(L.g, .2); show(R.g, .2);
+    tx(p, 'Atomic radius', 180 + 9 * 26, 250, .3, { size: 32, fill: COL.whole, anchor: 'middle', weight: 700 });
+    tx(p, 'Ionization energy + electronegativity', 950 + 9 * 26, 250, .3, { size: 32, fill: COL.task, anchor: 'middle', weight: 700 });
+    rxArrow(p, 180 + 16 * 26, 320, 180 + 26, 470, m('rad'), COL.whole, 6);
+    tx(p, 'bigger toward the bottom left', 180 + 9 * 26, 540, m('rad', .4), { size: 26, fill: COL.whole, anchor: 'middle' });
+    rxArrow(p, 950 + 26, 470, 950 + 16 * 26, 320, m('ie'), COL.task, 6);
+    tx(p, 'bigger toward the top right', 950 + 9 * 26, 540, m('ie', .4), { size: 26, fill: COL.task, anchor: 'middle' });
+    note(p, 'opposites: small atoms hold their electrons tightly', m('opp'), 680, 800, 34, COL.good);
+  }],
+  ['q2', 'Quick check', () => {
+    const p = panel(0);
+    tableMap(p, .1);
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-clbr', prompt: ['Which has the higher electronegativity: Cl or Br?'],
+    build: choice([['Cl'], ['Br']], 0, 'Cl is above Br in group 17. Electronegativity decreases down a group, so Cl is higher.',
+      [null, 'Br is below Cl. Going down a group, electronegativity decreases.']),
+  }], done) }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Ionization energy: the energy to remove an electron.', 'w1'], ['Big jump once you reach the core electrons (Mg: IE₃).', 'w2'],
+      ['IE and electronegativity: up across a period, down a group.', 'w3'], ['Opposite of atomic radius. F is the most electronegative.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-trends', prompt: ['Does each property increase or decrease?'],
+    build: grid([
+      { parts: ['Atomic radius, left → right across a period'], ans: ['dn'], why: 'More protons pull the same shells in: decreases.' },
+      { parts: ['Atomic radius, top → bottom down a group'], ans: ['up'], why: 'More shells: increases.' },
+      { parts: ['Ionization energy, left → right across a period'], ans: ['up'], why: 'Electrons held more tightly: increases.' },
+      { parts: ['Ionization energy, top → bottom down a group'], ans: ['dn'], why: 'Outer electrons farther out: decreases.' },
+      { parts: ['Electronegativity, left → right across a period'], ans: ['up'], why: 'Same pattern as ionization energy: increases.' },
+      { parts: ['Electronegativity, top → bottom down a group'], ans: ['dn'], why: 'Same pattern as ionization energy: decreases.' },
+    ], [['up', 'Increases', COL.good], ['dn', 'Decreases', COL.whole]], { multi: false, text: true }),
+  }, {
+    id: 'p-nacl', prompt: ['Which has the higher first ionization energy: Na or Cl?'],
+    build: choice([['Cl'], ['Na']], 0, 'Same period, and Cl is farther right: its electrons are harder to remove.', [null, 'Na is on the left of period 3, so its outer electron comes off easily.']),
+  }, {
+    id: 'p-lik', prompt: ['Which has the higher first ionization energy: Li or K?'],
+    build: choice([['Li'], ['K']], 0, 'Li is above K in group 1. Ionization energy decreases down a group, so Li is higher.', [null, 'K’s outer electron is farther from the nucleus, so it comes off more easily.']),
+  }, {
+    id: 'p-of', prompt: ['Which is more electronegative: O or F?'],
+    build: choice([['F'], ['O']], 0, 'F is to the right of O in period 2, and it is the most electronegative element.', [null, 'Electronegativity increases across a period, and F is to the right of O.']),
+  }, {
+    id: 'p-most', prompt: ['Which of these atoms has the largest atomic radius?'],
+    build: choice([['Cs'], ['F'], ['Mg']], 0, 'Cs is at the bottom left of the ones listed: the biggest.',
+      [null, 'F is at the top right: one of the smallest atoms.', 'Mg is in period 3. Cs is much lower and in group 1.']),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

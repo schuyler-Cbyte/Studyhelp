@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Radius · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 6. Source: Periodic Table Trends slides 2–7, 15–18. Plan: books/chem-reactions/chapters/ch06.md.
+const CHAPTER = { number: 6, title: 'Atomic Radius', minutes: 6, language: 'en', next: '../ch07/' };
+
+/* ---------- helpers ---------- */
+// A fuzzy atom: fading rings around a nucleus dot.
+function fuzzy(p, x, y, r, t0) {
+  const g = G(p, { x, y, o: 0 });
+  for (let k = 6; k >= 1; k--) mk('circle', { r: r * k / 6, fill: COL.whole, 'fill-opacity': .07 }, g);
+  mk('circle', { r: 10, fill: COL.nat }, g);
+  show(g, t0);
+  return g;
+}
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'How big is an atom?', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Periodic Trends · Chapter 6', 'Atomic Radius', 'why some atoms are bigger than others', SRC_TR);
+  }],
+  ['measure', 'Measuring a radius', (m) => {
+    const p = panel(0);
+    tx(p, 'an atom has fuzzy edges', 800, 140, .2, { size: 32, fill: COL.dim, anchor: 'middle' });
+    fuzzy(p, 640, 420, 170, m('two')); fuzzy(p, 960, 420, 170, m('two', .4));
+    const dl = path(p, 'M640 420H960', { stroke: COL.task, 'stroke-width': 4 }, { d: 0 }); draw(dl, m('d'), .8);
+    tx(p, 'd', 800, 405, m('d', .6), { size: 40, fill: COL.task, anchor: 'middle', font: CFONT, weight: 700 });
+    const rl = path(p, 'M640 470H800', { stroke: COL.good, 'stroke-width': 6 }, { d: 0 }); draw(rl, m('half'), .6);
+    tx(p, 'r', 720, 510, m('half', .4), { size: 40, fill: COL.good, anchor: 'middle', font: CFONT, weight: 700 });
+    note(p, 'atomic radius  r = d ÷ 2', m('half', .6), 700, 800, 40, COL.good);
+  }],
+  ['across', 'Across a period', (m) => {
+    const p = panel(0);
+    const na = bohr(p, 480, 400, 11, [2, 8, 1], 190, { label: 'Na' }); show(na, m('na'));
+    const mg = bohr(p, 1120, 400, 12, [2, 8, 2], 190, { label: 'Mg', color: COL.irr }); show(mg, m('mg'));
+    tx(p, '3 shells', 480, 150, m('na', 1), { size: 26, fill: COL.dim, anchor: 'middle' });
+    tx(p, '3 shells, one more proton', 1120, 150, m('mg', 1), { size: 26, fill: COL.dim, anchor: 'middle' });
+    tw(mg, { s: .84 }, m('pull'), 1.6);
+    tx(p, 'smaller', 1310, 410, m('pull', 1.4), { size: 30, fill: COL.irr, weight: 700 });
+    rxArrow(p, 640, 760, 960, 760, m('rule'));
+    note(p, 'across a period →  radius DECREASES', m('rule', .3), 720, 800, 34);
+  }],
+  ['q1', 'Quick check', () => {
+    const p = panel(0);
+    tableMap(p, .1);
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-on', prompt: ['Which atom is larger: O or N?'],
+    build: choice([['N'], ['O']], 0, 'N and O are both in period 2, and N is to the left. Radius decreases across a period, so N is larger.',
+      [null, 'Oxygen has one more proton pulling on the same two shells, so it is smaller.']),
+  }], done) }],
+  ['down', 'Down a group', (m) => {
+    const p = panel(0);
+    const li = bohr(p, 520, 420, 3, [2, 1], 120, { label: 'Li' }); show(li, m('li'));
+    const na = bohr(p, 1080, 420, 11, [2, 8, 1], 200, { label: 'Na', color: COL.irr }); show(na, m('na'));
+    tx(p, '2 shells', 520, 170, m('li', 1), { size: 26, fill: COL.dim, anchor: 'middle' });
+    tx(p, '3 shells', 1080, 170, m('na', 1), { size: 26, fill: COL.dim, anchor: 'middle' });
+    pulse(na, m('big'), 1.08);
+    tx(p, 'bigger', 1300, 430, m('big', .6), { size: 30, fill: COL.irr, weight: 700 });
+    rxArrow(p, 800, 300, 800, 500, m('rule'));
+    note(p, 'down a group ↓  radius INCREASES', m('rule', .3), 760, 800, 34);
+  }],
+  ['map', 'Both trends', (m) => {
+    const p = panel(0), tb = tableMap(p, .2);
+    rxArrow(p, 440, 230, 1150, 230, m('across'), COL.task);
+    tx(p, 'smaller →', 1160, 200, m('across', .4), { size: 26, fill: COL.task, anchor: 'end', weight: 700 });
+    rxArrow(p, 400, 270, 400, 545, m('down'), COL.whole);
+    tx(p, 'bigger', 380, 560, m('down', .4), { size: 26, fill: COL.whole, anchor: 'end', weight: 700 });
+    const [bx, by] = tb.cell(1, 7), [sx, sy] = tb.cell(18, 1);
+    const big = mk('circle', { cx: bx, cy: by, r: 34, fill: 'none', stroke: COL.good, 'stroke-width': 4 }, p); put(big, { o: 0 }); show(big, m('corner'));
+    const sm = mk('circle', { cx: sx, cy: sy, r: 26, fill: 'none', stroke: COL.good, 'stroke-width': 4 }, p); put(sm, { o: 0 }); show(sm, m('corner', 1.6));
+    tx(p, 'biggest atoms: bottom left', 440, 640, m('corner', .4), { size: 30, fill: COL.good, weight: 600 });
+    tx(p, 'smallest: top right', 1160, 640, m('corner', 1.8), { size: 30, fill: COL.good, anchor: 'end', weight: 600 });
+  }],
+  ['q2', 'Quick check', () => {
+    const p = panel(0);
+    tableMap(p, .1);
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-clf', prompt: ['Which atom is larger: Cl or F?'],
+    build: choice([['Cl'], ['F']], 0, 'Both are in group 17, and Cl is below F. It has one more shell, so it is larger.',
+      [null, 'Fluorine is above chlorine. Going down a group adds a shell, so chlorine is larger.']),
+  }], done) }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Atomic radius: half the distance between two touching nuclei.', 'w1'], ['Across a period → smaller (more protons, same shells).', 'w2'],
+      ['Down a group → bigger (more shells).', 'w3'], ['Biggest at the bottom left, smallest at the top right.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-kca', prompt: ['Which atom is larger: K or Ca?'],
+    build: choice([['K'], ['Ca']], 0, 'Same period (4), and K is to the left of Ca: K is larger.', [null, 'Ca is to the right of K in period 4, so it is smaller.']),
+  }, {
+    id: 'p-bena', prompt: ['Which atom is larger: Be or Na?'],
+    build: choice([['Na'], ['Be']], 0, 'Na is one period lower (an extra shell) and further left: Na is larger.', [null, 'Be is up and to the right of Na: both trends make it smaller.']),
+  }, {
+    id: 'p-mgs', prompt: ['Which atom is larger: Mg or S?'],
+    build: choice([['Mg'], ['S']], 0, 'Both are in period 3, and Mg is further left: Mg is larger.', [null, 'S is to the right of Mg in period 3, with more protons pulling the same shells: smaller.']),
+  }, {
+    id: 'p-csli', prompt: ['Which atom is larger: Cs or Li?'],
+    build: choice([['Cs'], ['Li']], 0, 'Both are in group 1, and Cs is much lower: many more shells, so it is larger.', [null, 'Li is at the top of group 1. Cs is far below it, with more shells.']),
+  }, {
+    id: 'p-order', prompt: ['Put Na, Mg and K in order from smallest to largest.'],
+    build: choice([['Mg < Na < K'], ['K < Na < Mg'], ['Na < Mg < K']], 0,
+      'Mg is right of Na (smaller), and K is below Na (bigger): Mg < Na < K.',
+      [null, 'That is largest to smallest. Flip it.', 'Mg is to the right of Na in period 3, so Mg is smaller than Na.']),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single and Double Replacement · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 2. Source: Types of Reactions slides 7–11. Plan: books/chem-reactions/chapters/ch02.md.
+const CHAPTER = { number: 2, title: 'Single and Double Replacement', minutes: 6, language: 'en', next: '../ch03/' };
+
+/* ---------- helpers ---------- */
+const head = (p, str, c, rule, t0) => {
+  tx(p, str, 800, 110, .2, { size: 40, fill: c, anchor: 'middle', weight: 700 });
+  return note(p, rule, t0, 175, 800, 30, COL.dim);
+};
+const arrowAt = (p, x, y, t0) => draw(path(p, `M${x - 60} ${y}H${x + 60}M${x + 44} ${y - 12}L${x + 60} ${y}L${x + 44} ${y + 12}`, { stroke: COL.dim, 'stroke-width': 4 }, { d: 0 }), t0, .5);
+const sp = (f, coef = 1) => ({ f, coef });
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Swapping partners', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Types of Reactions · Chapter 2', ['Single and', 'Double Replacement'], 'partners get swapped', SRC_RX);
+  }],
+  ['single', 'Single replacement', (m) => {
+    const p = panel(0), t1 = G(p);
+    head(p, 'Single replacement', COL.int, 'one element takes the place of another element in a compound   ·   A + BC → AC + B', m('rule'));
+    const zn = eTile(t1, 'Zn', 260, 400, EC.metal, { o: 0 });
+    const hcl = [320, 480].map(y => [eTile(t1, 'H', 552, y, EC.H, { o: 0 }), eTile(t1, 'Cl', 648, y, EC.non, { o: 0 })]);
+    show(zn, m('zn')); hcl.flat().forEach(t => show(t, m('zn', .5)));
+    const plus = tx(t1, '+', 410, 416, m('zn', .5), { size: 54, fill: COL.dim, anchor: 'middle' });
+    arrowAt(t1, 820, 400, m('swap'));
+    hide(plus, m('swap', .3), .3);
+    tw(zn, { x: 1050, y: 320 }, m('swap', .4), 1.2);
+    tw(hcl[0][1], { x: 1146, y: 320 }, m('swap', .7), 1.1); tw(hcl[1][1], { x: 1242, y: 320 }, m('swap', .9), 1.1);
+    tw(hcl[0][0], { x: 1098, y: 500 }, m('swap', 2.4), 1.1); tw(hcl[1][0], { x: 1194, y: 500 }, m('swap', 2.6), 1.1);
+    tx(t1, 'H₂ gas', 1146, 580, m('swap', 3.4), { size: 28, fill: COL.int, anchor: 'middle' });
+    const e1 = rxShow(p, 'Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)', 800, 720, m('eq'), { size: 56, cols: { 0: COL.nat, 3: COL.int } });
+    hide(t1, m('fe'), .4); hide(e1, m('fe'), .4);
+    const t2 = G(p);
+    const fe = eTile(t2, 'Fe', 260, 400, EC.metal, { o: 0 }), cu = eTile(t2, 'Cu', 560, 400, COL.int, { o: 0 }), so4 = eTile(t2, 'SO4', 669, 400, EC.grp, { o: 0 });
+    [fe, cu, so4].forEach((t, i) => show(t, m('fe', .4 + i * .2)));
+    const plus2 = tx(t2, '+', 410, 416, m('fe', .5), { size: 54, fill: COL.dim, anchor: 'middle' });
+    arrowAt(t2, 860, 400, m('fe2'));
+    hide(plus2, m('fe2', .2), .3);
+    tw(fe, { x: 1040, y: 400 }, m('fe2', .3), 1.2); tw(so4, { x: 1149, y: 400 }, m('fe2', .5), 1.1);
+    tw(cu, { x: 1380, y: 400 }, m('fe2', .9), 1.1);
+    tx(t2, '+', 1290, 416, m('fe2', 1.8), { size: 54, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, 'Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)', 800, 720, m('fe2', 2), { size: 56, cols: { 0: COL.nat, 3: COL.int } });
+  }],
+  ['q1', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, 'Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)', 800, 320, .2, { size: 60 });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-replaced', prompt: ['In this reaction, which element got replaced?'],
+    build: choice([['Copper, Cu'], ['Iron, Fe'], ['Sulfur, S']], 0, 'Iron took copper’s place beside the sulfate, so copper was replaced and comes out as a metal.',
+      [null, 'Iron is the element that moves in. The one it replaces gets pushed out.', 'Sulfur stays inside the sulfate group, SO₄, the whole time.']),
+  }], done) }],
+  ['double', 'Double replacement', (m) => {
+    const p = panel(0), t = G(p);
+    head(p, 'Double replacement', COL.rat, 'two compounds exchange partners   ·   AB + CD → AD + CB', m('rule'));
+    const ag = eTile(t, 'Ag', 300, 320, EC.metal, { o: 0 }), no3 = eTile(t, 'NO3', 405, 320, EC.grp, { o: 0 });
+    const na = eTile(t, 'Na', 300, 500, COL.int, { o: 0 }), cl = eTile(t, 'Cl', 396, 500, EC.non, { o: 0 });
+    [ag, no3].forEach(e => show(e, m('tiles'))); [na, cl].forEach(e => show(e, m('tiles', .5)));
+    const plus = tx(t, '+', 350, 426, m('tiles', .5), { size: 50, fill: COL.dim, anchor: 'middle' });
+    arrowAt(t, 760, 410, m('swap'));
+    hide(plus, m('swap', .2), .3);
+    tw(ag, { x: 1050, y: 320 }, m('swap', .3), 1.4); tw(cl, { x: 1146, y: 320 }, m('swap', .3), 1.4);
+    tw(na, { x: 1050, y: 500 }, m('swap', 1.6), 1.4); tw(no3, { x: 1155, y: 500 }, m('swap', 1.6), 1.4);
+    tx(t, '+', 1100, 426, m('swap', 3), { size: 50, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, 'AgNO3(aq) + NaCl(aq) → AgCl(s) + NaNO3(aq)', 800, 680, m('eq'), { size: 54 });
+    tx(p, 'also:', 380, 780, m('more'), { size: 26, fill: COL.dim, anchor: 'end' });
+    rxShow(p, 'ZnS(s) + 2HCl(aq) → ZnCl2(aq) + H2S(g)', 800, 780, m('more'), { size: 42 });
+  }],
+  ['neutral', 'Neutralization', (m) => {
+    const p = panel(0);
+    tx(p, 'Neutralization', 800, 110, .2, { size: 40, fill: COL.irr, anchor: 'middle', weight: 700 });
+    const lab = (row, i, str, c, t0) => tx(p, str, row.items[i].x, row.y + 64, t0, { size: 28, fill: c, anchor: 'middle', weight: 600 });
+    const r1 = eqRow(p, [sp([['HCl', '']]), sp([['NaOH', '']]), sp([['NaCl', '']]), sp([['H', '2'], ['O', '']])], 2, 300, { size: 60, cw: 12 });
+    show(r1.g, m('acid'));
+    lab(r1, 0, 'acid', COL.nat, m('acid', .4)); lab(r1, 1, 'base', COL.whole, m('acid', 1));
+    lab(r1, 2, 'salt', COL.int, m('prod')); lab(r1, 3, 'water', COL.irr, m('prod', .6));
+    note(p, 'acid + base → salt + water   =   a neutralization reaction', m('name'), 470, 800, 32, COL.irr);
+    const r2 = eqRow(p, [sp([['H', '2'], ['SO', '4']]), sp([['KOH', '']], 2), sp([['K', '2'], ['SO', '4']]), sp([['H', '2'], ['O', '']], 2)], 2, 620, { size: 56 });
+    show(r2.g, m('ex2'));
+    lab(r2, 0, 'acid', COL.nat, m('ex2', .6)); lab(r2, 1, 'base', COL.whole, m('ex2', 1.2));
+    lab(r2, 2, 'salt', COL.int, m('ex2', 2.6)); lab(r2, 3, 'water', COL.irr, m('ex2', 3));
+  }],
+  ['q2', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, 'H2SO4(aq) + 2NaOH(aq) → Na2SO4(aq) + 2H2O(l)', 800, 320, .2, { size: 58 });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-neutral', prompt: ['Classify this reaction.'],
+    build: choice([['Double replacement and neutralization'], ['Single replacement'], ['Synthesis']], 0,
+      'An acid (H₂SO₄) and a base (NaOH) trade partners and make a salt plus water: double replacement and neutralization.',
+      [null, 'There is no lone element on either side, so it is not single replacement.', 'Synthesis ends with one product; this has two.']),
+  }], done) }],
+  ['tell', 'Look for lone elements', (m) => {
+    const p = panel(0);
+    tx(p, 'single replacement: a lone element on each side', 800, 220, m('single'), { size: 32, fill: COL.int, anchor: 'middle', weight: 600 });
+    rxShow(p, 'Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)', 800, 320, m('single', .5), { size: 56, cols: { 0: COL.int, 3: COL.int } });
+    tx(p, 'element + compound → compound + element', 800, 390, m('single', 1.5), { size: 26, fill: COL.dim, anchor: 'middle' });
+    tx(p, 'double replacement: no lone elements', 800, 530, m('double'), { size: 32, fill: COL.rat, anchor: 'middle', weight: 600 });
+    rxShow(p, 'AgNO3(aq) + NaCl(aq) → AgCl(s) + NaNO3(aq)', 800, 630, m('double', .5), { size: 56 });
+    tx(p, 'compound + compound → compound + compound', 800, 700, m('double', 1.5), { size: 26, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Single replacement: an element takes another’s place.', 'w1'], ['Double replacement: two compounds trade partners.', 'w2'],
+      ['Acid + base → salt + water: neutralization (a double replacement).', 'w3'], ['Lone element on each side → single; none → double.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-label', prompt: ['Choose every label that fits each reaction.'],
+    build: grid([
+      { parts: [uf('2Al(s) + 3H2SO4(aq) → Al2(SO4)3(aq) + 3H2(g)')], ans: ['sgl'], why: 'Aluminum takes hydrogen’s place; lone elements on both sides: single replacement.' },
+      { parts: [uf('Na2SO4(aq) + 2AgNO3(aq) → Ag2SO4(s) + 2NaNO3(aq)')], ans: ['dbl'], why: 'Two compounds trade partners: double replacement. No acid or base.' },
+      { parts: [uf('MgCl2(aq) + 2Na(s) → 2NaCl(aq) + Mg(s)')], ans: ['sgl'], why: 'Sodium takes magnesium’s place: single replacement.' },
+      { parts: [uf('2HCl(aq) + Ba(OH)2(aq) → BaCl2(aq) + 2H2O(l)')], ans: ['dbl', 'neu'], why: 'Acid + base → salt + water: double replacement and neutralization.' },
+      { parts: [uf('PbCl2(aq) + K2SO4(aq) → 2KCl(aq) + PbSO4(s)')], ans: ['dbl'], why: 'Two compounds trade partners: double replacement.' },
+    ], [['sgl', 'Single', COL.int], ['dbl', 'Double', COL.rat], ['neu', 'Neutralization', COL.irr]], { multi: true, text: true }),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

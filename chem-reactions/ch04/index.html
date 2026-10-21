@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Activity Series · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 4. Sources: Predicting Chemical Reactions slides 2–12; Activity Series chart (its order is used).
+const CHAPTER = { number: 4, title: 'The Activity Series', minutes: 7, language: 'en', next: '../ch05/' };
+
+/* ---------- chapter data: the Activity Series chart, most active first ---------- */
+const METALS = [['Li', 'lithium'], ['K', 'potassium'], ['Ba', 'barium'], ['Sr', 'strontium'], ['Ca', 'calcium'], ['Na', 'sodium'], ['Mg', 'magnesium'],
+  ['Al', 'aluminum'], ['Mn', 'manganese'], ['Zn', 'zinc'], ['Fe', 'iron'], ['Cd', 'cadmium'], ['Co', 'cobalt'], ['Ni', 'nickel'], ['Sn', 'tin'], ['Pb', 'lead'],
+  ['H', 'hydrogen'], ['Cu', 'copper'], ['Ag', 'silver'], ['Hg', 'mercury'], ['Au', 'gold']];
+const HALO = [['F', 'fluorine'], ['Cl', 'chlorine'], ['Br', 'bromine'], ['I', 'iodine']];
+const LX = 230, LY0 = 160, LDY = 29.5, HX = 1250, HY0 = 300, HDY = 64;
+const EX = 860;   // centre of the work area
+
+/* ---------- helpers ---------- */
+// The ladder (and optionally the halogen list), drawn at t0. Returns { y: {sym: y}, g }.
+function ladder(p, t0, halo = false) {
+  const g = G(p, { o: 0 }), y = {};
+  T(g, 'Most active', { x: LX + 60, y: LY0 - 36, size: 22, fill: COL.good, anchor: 'middle', weight: 700 });
+  METALS.forEach(([s, n], i) => {
+    const yy = LY0 + i * LDY; y[s] = yy;
+    T(g, s, { x: LX, y: yy, size: 26, font: CFONT, anchor: 'end', fill: s === 'H' ? COL.int : COL.chalk, weight: 600 });
+    T(g, n, { x: LX + 14, y: yy, size: 19, fill: s === 'H' ? COL.int : COL.dim });
+  });
+  T(g, 'Least active', { x: LX + 60, y: LY0 + 21 * LDY + 8, size: 22, fill: COL.bad, anchor: 'middle', weight: 700 });
+  path(g, `M${LX - 70} ${LY0 + 20 * LDY}V${LY0 - 6}M${LX - 80} ${LY0 + 8}L${LX - 70} ${LY0 - 6}L${LX - 60} ${LY0 + 8}`, { stroke: COL.faint, 'stroke-width': 3 });
+  if (halo) {
+    T(g, 'Halogens', { x: HX, y: HY0 - 60, size: 26, fill: COL.whole, anchor: 'middle', weight: 700 });
+    HALO.forEach(([s, n], i) => {
+      const yy = HY0 + i * HDY; y[s] = yy;
+      T(g, s, { x: HX - 20, y: yy, size: 40, font: CFONT, anchor: 'end', weight: 600 });
+      T(g, n, { x: HX - 4, y: yy - 2, size: 22, fill: COL.dim });
+    });
+    path(g, `M${HX - 110} ${HY0 - 20}V${HY0 + 3 * HDY}M${HX - 120} ${HY0 + 3 * HDY - 14}L${HX - 110} ${HY0 + 3 * HDY}L${HX - 100} ${HY0 + 3 * HDY - 14}`, { stroke: COL.faint, 'stroke-width': 3 });
+    T(g, 'less active', { x: HX - 128, y: HY0 + 3 * HDY + 34, size: 18, fill: COL.dim });
+  }
+  show(g, t0);
+  return { y, g };
+}
+// Ring the free element a and the element b it would replace; an arrow from a to b, green when a is above b.
+function compare(p, L, a, b, t0, { halo = false } = {}) {
+  const ya = L.y[a], yb = L.y[b], ok = ya < yb, c = ok ? COL.good : COL.bad;
+  const x0 = halo ? HX - 80 : LX - 40, w = halo ? 210 : 210, hh = halo ? 52 : 28;
+  const ring = (yy, col) => { const r = mk('rect', { x: x0, y: yy - hh * .78, width: w, height: hh, rx: 8, fill: 'none', stroke: col, 'stroke-width': 3 }, p); put(r, { o: 0 }); show(r, t0); return r; };
+  ring(ya, COL.task); ring(yb, COL.dim);
+  const xa = halo ? HX + 150 : LX + 190;
+  const d = `M${xa} ${ya - hh * .28}C${xa + 60} ${ya - hh * .28} ${xa + 60} ${yb - hh * .28} ${xa + 8} ${yb - hh * .28}`;
+  draw(path(p, d, { stroke: c, 'stroke-width': 4 }, { d: 0 }), t0 + .4, .6);
+  tx(p, ok ? '✓' : '✗', xa + 70, (ya + yb) / 2, t0 + .9, { size: 40, fill: c, anchor: 'middle', weight: 700 });
+  return ok;
+}
+const verdict = (p, str, ok, y, t0, x = EX) => tx(p, str, x, y, t0, { size: 32, fill: ok ? COL.good : COL.bad, anchor: 'middle', weight: 700 });
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Will it react?', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Predicting Reactions · Chapter 4', 'The Activity Series', 'does a single replacement happen at all?', SRC_PRED);
+  }],
+  ['rule', 'More reactive replaces less', (m) => {
+    const p = panel(0);
+    const e0 = rxShow(p, 'Mg(s) + ZnCl2(aq) → Zn(s) + MgCl2(aq)', 800, 200, .3, { size: 56 });
+    const n0 = note(p, 'the more reactive element replaces the less reactive one', m('why'), 280, 800, 30);
+    hide(e0, m('chart'), .3); hide(n0, m('chart'), .3);
+    const L = ladder(p, m('chart'));
+    rxShow(p, 'Mg(s) + ZnCl2(aq) → Zn(s) + MgCl2(aq)', EX, 210, m('chart', .3), { size: 44 });
+    compare(p, L, 'Mg', 'Zn', m('mg'));
+    verdict(p, 'Mg is above Zn → reaction', true, 330, m('mg', 1));
+    tx(p, 'An element can replace anything BELOW it.', EX, 470, m('rule'), { size: 32, anchor: 'middle', weight: 600 });
+    tx(p, 'It cannot replace anything ABOVE it:', EX, 540, m('rule', 2.5), { size: 32, anchor: 'middle', weight: 600 });
+    tx(p, 'no reaction, written N/R', EX, 600, m('rule', 3.5), { size: 32, fill: COL.bad, anchor: 'middle', weight: 600 });
+  }],
+  ['use', 'Using the chart', (m) => {
+    const p = panel(0), L = ladder(p, .1);
+    const q0 = rxShow(p, 'Ca(s) + ZnCl2(aq) →', EX, 200, m('ca'), { size: 48 });
+    const c1 = G(p); compare(c1, L, 'Ca', 'Zn', m('ca2')); hide(c1, m('fe'), .3);
+    rxShow(p, 'Ca(s) + ZnCl2(aq) → CaCl2(aq) + Zn(s)', EX, 200, m('ca2', 1.4), { size: 48, o: 0 });
+    hide(q0, m('ca2', 1.3), .2);
+    verdict(p, 'Ca is above Zn → reaction', true, 280, m('ca2', .8));
+    const g2 = G(p);
+    rxShow(g2, 'Fe(s) + NaOH(aq) →', EX, 480, m('fe'), { size: 48 });
+    compare(g2, L, 'Fe', 'Na', m('fe2'));
+    tx(g2, 'N/R', EX + 290, 480, m('fe2', 1.4), { size: 48, fill: COL.bad, anchor: 'middle', weight: 700, font: CFONT });
+    verdict(g2, 'Fe is below Na → no reaction', false, 560, m('fe2', .8));
+  }],
+  ['q1', 'Quick check', () => {}, { ask: done => quiz(BAND, [{
+    id: 'c-ni', prompt: [uf('Can nickel replace silver in AgNO3(aq)?')],
+    build: choice([['Yes'], ['No']], 0, uf('Ni is above Ag in the activity series, so it replaces it: Ni + 2AgNO3 → Ni(NO3)2 + 2Ag.'),
+      [null, 'Find both on the chart: nickel is above silver, and an element replaces anything below it.']),
+  }], done) }],
+  ['acid', 'Metals and acids', (m) => {
+    const p = panel(0), L = ladder(p, .1);
+    const hr = mk('rect', { x: LX - 40, y: L.y.H - 22, width: 210, height: 28, rx: 8, fill: COL.int, 'fill-opacity': .18, stroke: COL.int, 'stroke-width': 2 }, p);
+    put(hr, { o: 0 }); show(hr, m('h'));
+    tx(p, 'metals above H replace the H in an acid → H₂ gas', EX, 140, m('h', .5), { size: 30, fill: COL.int, anchor: 'middle', weight: 600 });
+    const c1 = G(p); compare(c1, L, 'Zn', 'H', m('zn')); hide(c1, m('cu'), .3);
+    rxShow(p, '2HCl(aq) + Zn(s) → ZnCl2(aq) + H2(g)', EX, 300, m('zn', .6), { size: 46 });
+    verdict(p, 'Zn is above H → reaction', true, 370, m('zn', 1.4));
+    const g2 = G(p);
+    compare(g2, L, 'Cu', 'H', m('cu'));
+    rxShow(g2, 'HCl(aq) + Cu(s) → N/R', EX, 540, m('cu', .6), { size: 46, cols: { 2: COL.bad } });
+    verdict(g2, 'Cu is below H → no reaction', false, 610, m('cu', 1.4));
+  }],
+  ['q2', 'Quick check', () => {}, { ask: done => quiz(BAND, [{
+    id: 'c-ag-acid', prompt: [uf('Will Ag(s) + HCl(aq) react?')],
+    build: choice([['No reaction (N/R)'], ['Yes, it makes AgCl and H₂']], 0, 'Silver is below hydrogen, so it cannot replace it: N/R.',
+      [null, 'Only metals above hydrogen replace it. Find silver on the chart: it is below H.']),
+  }], done) }],
+  ['halo', 'Halogens', (m) => {
+    const p = panel(0), L = ladder(p, .1, true);
+    const hl = mk('rect', { x: HX - 140, y: HY0 - 92, width: 300, height: 3 * HDY + 150, rx: 16, fill: 'none', stroke: COL.whole, 'stroke-width': 2 }, p);
+    put(hl, { o: 0 }); show(hl, m('list'));
+    tx(p, 'F > Cl > Br > I   (down group 7A)', 770, 200, m('list', 1), { size: 34, fill: COL.whole, anchor: 'middle', weight: 600, font: CFONT });
+    const c1 = G(p); compare(c1, L, 'Br', 'I', m('br'), { halo: true }); hide(c1, m('nr'), .3);
+    rxShow(p, 'Br2(aq) + 2NaI(aq) → 2NaBr(aq) + I2(aq)', 770, 360, m('br', .5), { size: 42 });
+    verdict(p, 'Br is above I → reaction', true, 430, m('br', 1.2), 770);
+    const g2 = G(p);
+    compare(g2, L, 'Br', 'Cl', m('nr'), { halo: true });
+    rxShow(g2, 'Br2(aq) + NaCl(aq) → N/R', 770, 590, m('nr', .5), { size: 42, cols: { 2: COL.bad } });
+    verdict(g2, 'Br is below Cl → no reaction', false, 660, m('nr', 1.2), 770);
+  }],
+  ['q3', 'Quick check', () => {}, { ask: done => quiz(BAND, [{
+    id: 'c-cl2', prompt: [uf('Complete: Cl2(g) + 2KBr(aq) →')],
+    build: choice([[uf('2KCl(aq) + Br2(aq)')], ['N/R']], 0, 'Chlorine is above bromine, so it replaces it.',
+      [null, 'Chlorine is more active than bromine (F > Cl > Br > I), so this one does react.']),
+  }], done) }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['The more reactive element replaces the less reactive one.', 'w1'], ['A free element replaces anything below it on the chart.', 'w2'],
+      ['Below the element it would replace → N/R.', 'w3'], ['Metals above H replace H in acids.  Halogens: F > Cl > Br > I.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-predict', prompt: ['Will each reaction happen? Use the activity series.'],
+    build: grid([
+      { parts: [uf('Zn(s) + Cu(NO3)2(aq) →')], ans: ['y'], why: 'Zn is above Cu: Zn + Cu(NO₃)₂ → Zn(NO₃)₂ + Cu.' },
+      { parts: [uf('Cu(s) + Zn(NO3)2(aq) →')], ans: ['n'], why: 'Cu is below Zn: N/R.' },
+      { parts: [uf('Al(s) + FeCl3(aq) →')], ans: ['y'], why: 'Al is above Fe: Al + FeCl₃ → AlCl₃ + Fe.' },
+      { parts: [uf('Pb(s) + MgCl2(aq) →')], ans: ['n'], why: 'Pb is below Mg: N/R.' },
+      { parts: [uf('I2(s) + 2NaBr(aq) →')], ans: ['n'], why: 'Iodine is below bromine: N/R.' },
+      { parts: [uf('Fe(s) + 2HCl(aq) →')], ans: ['y'], why: 'Fe is above H: Fe + 2HCl → FeCl₂ + H₂.' },
+    ], [['y', 'Reacts', COL.good], ['n', 'N/R', COL.bad]], { multi: false, text: true }),
+  }, {
+    id: 'p-mg-ag', prompt: ['Magnesium is above silver, so this reaction happens. Balance it. Leave a box empty for a coefficient of 1.'],
+    build: coefBlanks([{ f: [['Mg', '']], atoms: { Mg: 1 } }, { f: [['AgNO', '3']], atoms: { Ag: 1, N: 1, O: 3 } },
+      { f: [['Mg(NO', '3'], [')', '2']], atoms: { Mg: 1, N: 2, O: 6 } }, { f: [['Ag', '']], atoms: { Ag: 1 } }], 2, [1, 2, 1, 2],
+      'Mg(NO₃)₂ has two nitrates, so you need 2 AgNO₃, and that gives 2 Ag: 1, 2, 1, 2.'),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

@@ -35,6 +35,34 @@
       "hue": "#f3c95c"
     },
     {
+      "slug": "chem-reactions",
+      "title": "Reactions and Periodic Trends",
+      "subtitle": "Today's lesson in 7 chapters: the five reaction types, redox and energy, the activity series, predicting double replacement, and periodic trends",
+      "status": "Pilot / in review",
+      "href": "chem-reactions/",
+      "chapters": {
+        "available": 7,
+        "planned": 7
+      },
+      "note": "All chapters awaiting your review; none approved yet. Built from your four handouts: Types of Reactions, Predicting Chemical Reactions, the Activity Series chart and Periodic Table Trends.",
+      "updated": "2026-10-15",
+      "hue": "#e8a0c8"
+    },
+    {
+      "slug": "physics-newton2",
+      "title": "Newton's Second Law",
+      "subtitle": "All 8 problems from the Newton's Second Law problem-solving worksheet in 4 chapters: free-body diagrams, friction, up-and-down forces, and force to speed",
+      "status": "Pilot / in review",
+      "href": "physics-newton2/",
+      "chapters": {
+        "available": 4,
+        "planned": 4
+      },
+      "note": "All chapters awaiting your review; none approved yet. Built from the worksheet photos; uses g = 9.8 m/s².",
+      "updated": "2026-10-20",
+      "hue": "#86c9e8"
+    },
+    {
       "slug": "math141-midterm3",
       "title": "Math 141 Midterm 3",
       "subtitle": "All 18 questions from the Spring 2026 Midterm 3 in 8 chapters: radians, right triangles, the unit circle, identities, trig graphs and inverse trig",

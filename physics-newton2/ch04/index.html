@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force, Acceleration and Speed · Newton's Second Law</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/phys.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Newton's Second Law, Chapter 4. Source: worksheet problems 5 and 7. Plan: books/physics-newton2/chapters.md.
+const CHAPTER = { number: 4, title: 'Force, Acceleration and Speed', minutes: 6, language: 'en' };
+
+const FX0 = 1180, FY0 = 262;
+const ALL8 = [['1', 'a', 'F_net = F_app − F_frict', 'r1'], ['2', 'F_app', 'F_app = F_frict + m·a', 'r1'], ['3', 'm', 'constant v: F_frict = F_app', 'r1'],
+  ['4', 'a', 'F_net = F_tens − F_grav', 'r4'], ['6', 'F_norm', 'F_norm = F_grav + m·a', 'r4'], ['8', 'F_air', 'F_air = F_grav − m·a', 'r4'],
+  ['5', 'a, v', 'F_net = F_norm − F_grav,  v = a·t', 'r5'], ['7', 'a, F', 'a = Δv / t,  F = m·a', 'r5']];
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Force and speed', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Newton’s Laws · Chapter 4', ['Force, Acceleration', 'and Speed'], 'worksheet problems 5 and 7');
+  }],
+  ['link', 'a links force and speed', (m) => {
+    const p = panel(0);
+    mx(p, ['a', ' = ', F('Δv', 't')], 400, 260, m('form'), { size: 64, anchor: 'middle' });
+    mx(p, ['from rest:  ', 'v', ' = ', 'a·t'], 400, 400, m('rest'), { size: 52, anchor: 'middle', fill: COL.task });
+    // speed bars, one per second, at a = 3 m/s²
+    path(p, 'M840 640H1460', { stroke: COL.dim, 'stroke-width': 3 });
+    tx(p, 'a = 3 m/s²', 1150, 200, m('bars'), { size: 30, fill: COL.dim, anchor: 'middle' });
+    [0, 1, 2, 3].forEach(i => {
+      const x = 900 + i * 170, h = i * 110;
+      tx(p, `${i} s`, x, 680, m('bars', .2), { size: 26, fill: COL.dim, anchor: 'middle' });
+      if (!i) return;
+      const k = 'b' + i, b = G(p, { o: 0 });
+      mk('rect', { x: x - 40, y: 640 - h, width: 80, height: h, rx: 6, fill: COL.whole, 'fill-opacity': .35, stroke: COL.whole, 'stroke-width': 3 }, b);
+      T(b, `${3 * i} m/s`, { x, y: 625 - h, size: 28, anchor: 'middle', fill: COL.chalk });
+      show(b, m(k), .4);
+    });
+    mx(p, ['forces  ⇄  ', 'a', '  ⇄  speed'], 800, 820, m('bridge'), { size: 40, anchor: 'middle', fill: COL.task });
+  }],
+  ['p5set', 'Problem 5: the jump', (m) => {
+    const p = panel(0);
+    setup(p, 5, [['m', ' = 76.5 ', U('kg')], ['pushes floor:  3225 ', U('N')], ['t', ' = 0.150 ', U('s'), ',  from rest']], ['a', ', then ', 'v'], .1);
+    floorLine(p, 420, 760, 390, .7);
+    stickman(p, 590, 390, 150, .9, 'crouch');
+    const push = fArrow(p, 640, 330, 90, 50, COL.dim, null, { w: 4 }); grow(push, 1.4);
+    grow(fArrow(p, 690, 400, 270, 60, FC.norm, ['3225 ', U('N')], { w: 5, size: 24 }), m('back'));
+    const d = fbd(p, FX0, FY0 + 40, [['norm', 270, 150, [...FL('norm'), ' = 3225 ', U('N')]], ['grav', 90, 35]], m('fbd'), { step: .4 });
+    eqs(p, [
+      [[...FL('grav'), ' = ', 'm·g', ' = (76.5)(9.8) ≈ 749.7 ', U('N')], m('g')],
+      [[...FL('net'), ' = ', ...FL('norm'), ' − ', ...FL('grav')], m('net', 1.6)],
+      [['a', ' = ', ...FL('net'), ' / ', 'm', '        ', 'v', ' = ', 'a·t'], m('steps')],
+    ], 70, 550, 76, 32);
+    netCancel(p, d.norm, d.grav, m('net'));
+  }],
+  ['p5do', 'Problem 5: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p5', prompt: ['Problem 5: net force, acceleration, final speed.'],
+    build: blanks([
+      ansRow(FL('net'), '2475', 'N', 2475.3, 'F_net = 3225 − 749.7 ≈ 2475 N, upward.', 'Subtract gravity from the floor’s push: 3225 − 749.7.'),
+      ansRow(['a'], '32.4', 'm/s²', 32.357, '(a) a = 2475 / 76.5 ≈ 32.4 m/s², upward.', 'a = F_net ÷ m.'),
+      ansRow(['v'], '4.85', 'm/s', 4.8535, '(b) v = a·t = (32.4)(0.150) ≈ 4.85 m/s.', 'From rest, v = a·t with t = 0.150 s.'),
+    ]),
+  }], done) }],
+  ['p7set', 'Problem 7: the puck', (m) => {
+    const p = panel(0);
+    setup(p, 7, [['m', ' = 0.167 ', U('kg')], ['v', ': 0 → 50.0 ', U('m/s')], ['t', ' = 0.121 ', U('s')]], ['a', ', then ', 'F'], .1);
+    floorLine(p, 380, 760, 390, .7, 'ice');
+    chalk(p, 'M420 140L548 372Q556 384 590 384', .9);
+    const puck = G(p, { o: 0 }); mk('ellipse', { cx: 630, cy: 380, rx: 34, ry: 11, fill: COL.chalk }, puck); show(puck, 1.2);
+    motionArrow(p, 680, 330, 0, 70, '50.0 m/s', 1.5);
+    mx(p, ['a', ' = ', F('Δv', 't'), ' = ', F('50.0 − 0', '0.121')], 70, 570, m('order'), { size: 36 });
+    const d = fbd(p, FX0, FY0, [['norm', 270, 70], ['grav', 90, 70], ['app', 0, 170, [...FL('app'), ' = ', ...FL('net')]]], m('fbd'), { step: .4 });
+    tx(p, 'cancel', FX0 - 30, FY0 - 40, m('fbd', 1.4), { size: 22, fill: COL.dim, anchor: 'end' });
+    mx(p, ['F', ' = ', 'm·a'], 70, 690, m('f'), { size: 40, fill: COL.task });
+    pulse(d.app, m('only'));
+  }],
+  ['q1', 'Quick check', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p7why', prompt: ['Why is the stick’s force equal to m·a in problem 7?'],
+    build: choice([['It is the only unbalanced force'], ['The puck is very light'], ['The puck starts from rest']], 0,
+      ft('Gravity and the normal force cancel, and resistance is neglected, so F_app = F_net = m·a.'),
+      [null, 'A light puck changes the size of the force, not which equation to use.', 'Starting from rest helps find a, but F = m·a holds because nothing else pushes along the ice.']),
+  }], done) }],
+  ['p7do', 'Problem 7: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p7', prompt: ['Problem 7: acceleration, then force.'],
+    build: blanks([
+      ansRow(['a'], '413', 'm/s²', 413.22, 'a = 50.0 / 0.121 ≈ 413 m/s².', 'a = Δv ÷ t = (50.0 − 0) ÷ 0.121.'),
+      ansRow(['F'], '69.0', 'N', 69.008, 'F = m·a = (0.167)(413.2) ≈ 69.0 N.', 'F = m·a with m = 0.167 kg.'),
+    ]),
+  }], done) }],
+  ['recap', 'All eight problems', (m) => {
+    const p = panel(0);
+    ALL8.forEach(([n, u, step, k], i) => {
+      const y = 150 + i * 80, g = G(p, { o: 0, x: -20 });
+      T(g, n, { x: 260, y, size: 36, weight: 700, fill: COL.task, anchor: 'middle' });
+      subT(g, u, { x: 330, y, size: 32, weight: 600 });
+      subT(g, step, { x: 560, y, size: 32 });
+      tw(g, { o: 1, x: 0 }, m(k, (i % 3) * .3), .5);
+    });
+    note(p, 'every one: a dot, the arrows, net force = m·a', m('rule'), 820, 800, 32);
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['a = Δv / t.', 'w1'], ['From rest: v = a·t.', 'w2'],
+      ['Forces → a → speed, or motion → a → force.', 'w3'], ['Push on the floor → equal F_norm back on you.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-ball', prompt: ['A pitcher takes a 0.145-kg baseball from rest to 36.0 m/s in 0.100 s. Find the acceleration and the force on the ball.'],
+    build: blanks([
+      ansRow(['a'], '360', 'm/s²', 360, 'a = 36.0 / 0.100 = 360 m/s².', 'a = Δv ÷ t.'),
+      ansRow(['F'], '52.2', 'N', 52.2, 'F = (0.145)(360) = 52.2 N.', 'F = m·a.'),
+    ]),
+  }, {
+    id: 'p-jump', prompt: ['A 60.0-kg jumper pushes on the floor with 1500 N for 0.200 s, starting from rest. Find a and the take-off speed.'],
+    build: blanks([
+      ansRow(FL('net'), '912', 'N', 912, 'F_net = 1500 − (60.0)(9.8) = 1500 − 588 = 912 N.', 'Like problem 5: F_net = F_norm − F_grav, with F_grav = m·g.'),
+      ansRow(['a'], '15.2', 'm/s²', 15.2, 'a = 912 / 60.0 = 15.2 m/s².', 'a = F_net ÷ m.'),
+      ansRow(['v'], '3.04', 'm/s', 3.04, 'v = (15.2)(0.200) = 3.04 m/s.', 'v = a·t.'),
+    ]),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

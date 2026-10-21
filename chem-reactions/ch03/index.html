@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustion, Redox and Energy · Reactions and Periodic Trends</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chem.js"></script>
+<script src="../lib/rx.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Reactions and Periodic Trends, Chapter 3. Source: Types of Reactions slides 12–20. Plan: books/chem-reactions/chapters/ch03.md.
+const CHAPTER = { number: 3, title: 'Combustion, Redox and Energy', minutes: 7, language: 'en', next: '../ch04/' };
+
+/* ---------- helpers ---------- */
+const sp = (f, coef = 1) => ({ f, coef });
+const SZ = 60, CWD = 48;
+// Oxidation numbers above each atom of species i in an eqRow (species parts are one atom each). labels: one per part.
+function oxNums(p, row, i, labels, t0, colors = []) {
+  const it = row.items[i], f = BEATS_SPECIES[row.key][i].f;
+  let x = it.left + CWD;
+  f.forEach(([b, s], k) => {
+    const cx = x + cW(b, SZ) / 2;
+    if (labels[k] !== null) tx(p, labels[k], cx, row.y - 74, t0 + k * .15, { size: 26, fill: colors[k] || COL.dim, anchor: 'middle', weight: 700, font: CFONT });
+    x += termW([b, s], SZ);
+  });
+}
+const BEATS_SPECIES = {
+  n: [sp([['N', '2']]), sp([['O', '2']]), sp([['N', ''], ['O', '']], 2)],
+  cl: [sp([['Cl', '2']]), sp([['Na', ''], ['Br', '']], 2), sp([['Na', ''], ['Cl', '']], 2), sp([['Br', '2']])],
+};
+const oxRow = (p, key, y) => { const r = eqRow(p, BEATS_SPECIES[key], key === 'n' ? 2 : 2, y, { size: SZ, cw: CWD }); r.key = key; return r; };
+const flame = (p, x, y, s, t0) => {
+  const g = G(p, { x, y, o: 0, s });
+  path(g, 'M0 0C-80 -10 -90 -110 -20 -190C-30 -130 10 -120 0 -170C60 -110 90 -20 0 0Z', { fill: COL.task, 'fill-opacity': .35, stroke: COL.task, 'stroke-width': 4 });
+  path(g, 'M0 -10C-36 -16 -40 -70 -6 -110C2 -80 30 -70 22 -50C30 -30 20 -10 0 -10Z', { fill: COL.nat, 'fill-opacity': .5, stroke: COL.nat, 'stroke-width': 3 });
+  show(g, t0);
+  return g;
+};
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Fire, electrons and heat', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Types of Reactions · Chapter 3', ['Combustion,', 'Redox and Energy'], 'the fifth type, plus two more ways to describe a reaction', SRC_RX);
+  }],
+  ['burn', 'Combustion', (m) => {
+    const p = panel(0);
+    tx(p, 'Combustion', 800, 110, .2, { size: 40, fill: COL.irr, anchor: 'middle', weight: 700 });
+    const f = flame(p, 800, 430, 1.2, m('fuel'));
+    for (let k = 0; k < 6; k++) { tw(f, { s: 1.28 }, m('fuel', 1 + k * 2.4), 1.2); tw(f, { s: 1.2 }, m('fuel', 2.2 + k * 2.4), 1.2); }
+    tx(p, 'carbon-containing fuel + O₂', 800, 490, m('fuel', .5), { size: 30, fill: COL.dim, anchor: 'middle' });
+    rxShow(p, 'CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) + energy', 800, 600, m('eq'), { size: 56, cols: { 2: COL.irr, 3: COL.irr } });
+    note(p, 'products: always CO₂ and H₂O', m('rule'), 690, 800, 32, COL.irr);
+    note(p, 'energy is released as heat', m('heat'), 750, 800, 32, COL.task);
+  }],
+  ['q1', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, '2C2H6(g) + 7O2(g) → ?', 800, 320, .2, { size: 64 });
+    tx(p, 'ethane burns in oxygen', 800, 410, .4, { size: 30, fill: COL.dim, anchor: 'middle' });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-burn', prompt: ['What does burning ethane, C₂H₆, produce?'],
+    build: choice([['CO₂ and H₂O'], ['C and H₂'], ['CO₂ only']], 0, 'Combustion of a carbon fuel always gives carbon dioxide and water: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O.',
+      [null, 'Burning means reacting with oxygen, so the carbon and hydrogen end up with oxygen: CO₂ and H₂O.', 'The hydrogen in ethane has to go somewhere: it becomes water, H₂O.']),
+  }], done) }],
+  ['redox', 'Redox: electrons move', (m) => {
+    const p = panel(0);
+    tx(p, 'Redox (oxidation-reduction)', 800, 100, .2, { size: 40, fill: COL.real, anchor: 'middle', weight: 700 });
+    tx(p, 'electrons move from one substance to another, so oxidation numbers change', 800, 160, m('def'), { size: 28, fill: COL.dim, anchor: 'middle' });
+    const r1 = oxRow(p, 'n', 330); show(r1.g, m('n2'));
+    oxNums(p, r1, 0, ['0'], m('zero')); oxNums(p, r1, 1, ['0'], m('zero', .3));
+    oxNums(p, r1, 2, ['+2', '−2'], m('after'), [COL.task, COL.task]);
+    const r2 = oxRow(p, 'cl', 560); show(r2.g, m('cl'));
+    oxNums(p, r2, 0, ['0'], m('cl2'), [COL.task]); oxNums(p, r2, 2, ['+1', '−1'], m('cl2', .5), [COL.dim, COL.task]);
+    oxNums(p, r2, 1, ['+1', '−1'], m('cl2', 2.6), [COL.dim, COL.task]); oxNums(p, r2, 3, ['0'], m('cl2', 3), [COL.task]);
+    tx(p, 'Your slides: single replacement, synthesis, decomposition and combustion are redox.', 800, 690, m('list'), { size: 28, anchor: 'middle' });
+    tx(p, 'A lone element on one side → its number changed → redox.   Double replacement → not redox.', 800, 760, m('test'), { size: 28, fill: COL.task, anchor: 'middle', weight: 600 });
+  }],
+  ['q2', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, 'AgNO3(aq) + NaCl(aq) → AgCl(s) + NaNO3(aq)', 800, 320, .2, { size: 58 });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-redox', prompt: ['Is this a redox reaction?'],
+    build: choice([['No'], ['Yes']], 0, 'It is a double replacement: Ag stays +1, Na stays +1, Cl stays −1. Nothing changes, so it is not redox.',
+      [null, 'Check for a lone element: there is none. Silver, sodium and chlorine keep the same oxidation numbers.']),
+  }], done) }],
+  ['energy', 'Exothermic and endothermic', (m) => {
+    const p = panel(0);
+    const diag = (x0, up, c, title, t0, eqStr, dh, eqT) => {
+      tx(p, title, x0 + 300, 120, t0, { size: 40, fill: c, anchor: 'middle', weight: 700 });
+      const ax = path(p, `M${x0 + 30} 470V190M${x0 + 18} 206L${x0 + 30} 190L${x0 + 42} 206`, { stroke: COL.faint, 'stroke-width': 3 }, { d: 0 }); draw(ax, t0, .4);
+      tx(p, 'energy', x0 + 20, 330, t0, { size: 22, fill: COL.dim, anchor: 'end' });
+      const yR = up ? 430 : 240, yP = up ? 240 : 430;
+      draw(path(p, `M${x0 + 80} ${yR}H${x0 + 250}`, { stroke: COL.chalk, 'stroke-width': 5 }, { d: 0 }), t0 + .3, .4);
+      tx(p, 'reactants', x0 + 165, yR - 16, t0 + .3, { size: 24, anchor: 'middle' });
+      draw(path(p, `M${x0 + 350} ${yP}H${x0 + 520}`, { stroke: COL.chalk, 'stroke-width': 5 }, { d: 0 }), t0 + .7, .4);
+      tx(p, 'products', x0 + 435, yP - 16, t0 + .7, { size: 24, anchor: 'middle' });
+      rxArrow(p, x0 + 300, yR, x0 + 300, yP, t0 + 1.1, c);
+      tx(p, up ? 'heat absorbed' : 'heat released', x0 + 300, 500, t0 + 1.4, { size: 26, fill: c, anchor: 'middle', weight: 600 });
+      rxShow(p, eqStr, x0 + 300, 610, eqT, { size: 34 });
+      tx(p, dh, x0 + 300, 680, eqT + .8, { size: 34, fill: c, anchor: 'middle', weight: 700, font: CFONT });
+    };
+    diag(100, false, COL.nat, 'Exothermic', m('exo'), '4Fe(s) + 3O2(g) → 2Fe2O3(s) + 1,625 kJ', 'ΔH = −1,625 kJ  (ΔH < 0)', m('exoeq'));
+    diag(900, true, COL.whole, 'Endothermic', m('endo'), '2SO3(g) + 198 kJ → 2SO2(g) + O2(g)', 'ΔH = +198 kJ  (ΔH > 0)', m('endoeq'));
+    path(p, 'M800 160V720', { stroke: COL.faint, 'stroke-width': 2, 'stroke-dasharray': '6 10' });
+  }],
+  ['q3', 'Quick check', () => {
+    const p = panel(0);
+    rxShow(p, 'N2(g) + O2(g) + 180 kJ → 2NO(g)', 800, 320, .2, { size: 60 });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-endo', prompt: ['Heat is written on the reactant side. Which describes this reaction?'],
+    build: choice([['Endothermic, ΔH > 0'], ['Exothermic, ΔH < 0']], 0, 'Heat goes in as a reactant, so it is absorbed: endothermic, ΔH = +180 kJ.',
+      [null, 'Exothermic reactions release heat, so heat would be written with the products.']),
+  }], done) }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Combustion: carbon fuel + O₂ → CO₂ + H₂O + heat.', 'w1'], ['Redox: oxidation numbers change; lone elements are 0.', 'w2'],
+      ['Double replacement is not redox.', 'w3'], ['Exothermic: heat out, ΔH < 0.   Endothermic: heat in, ΔH > 0.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-five', prompt: ['Classify each reaction.'],
+    build: grid([
+      { parts: [uf('C2H4(g) + 3O2(g) → 2CO2(g) + 2H2O(g)')], ans: ['com'], why: 'A carbon fuel burns in O₂ to give CO₂ and H₂O: combustion.' },
+      { parts: [uf('2Ag2O(s) → 4Ag(s) + O2(g)')], ans: ['dec'], why: 'One reactant, two products: decomposition.' },
+      { parts: [uf('Mg(s) + 2HCl(aq) → MgCl2(aq) + H2(g)')], ans: ['sgl'], why: 'Magnesium takes hydrogen’s place: single replacement.' },
+      { parts: [uf('Pb(NO3)2(aq) + 2KI(aq) → PbI2(s) + 2KNO3(aq)')], ans: ['dbl'], why: 'Two compounds trade partners: double replacement.' },
+      { parts: [uf('4Al(s) + 3O2(g) → 2Al2O3(s)')], ans: ['syn'], why: 'No carbon fuel and no CO₂ or water: two reactants make one product, so synthesis.' },
+      { parts: [uf('2C2H6(g) + 7O2(g) → 4CO2(g) + 6H2O(g)')], ans: ['com'], why: 'Ethane burns to CO₂ and H₂O: combustion.' },
+    ], [['syn', 'Synthesis', COL.nat], ['dec', 'Decomp.', COL.whole], ['sgl', 'Single', COL.int], ['dbl', 'Double', COL.rat], ['com', 'Combustion', COL.irr]], { multi: false, text: true }),
+  }, {
+    id: 'p-redox', prompt: ['Is each reaction redox?'],
+    build: grid([
+      { parts: [uf('N2(g) + O2(g) → 2NO(g)')], ans: ['y'], why: 'N goes 0 → +2 and O goes 0 → −2: redox.' },
+      { parts: [uf('HCl(aq) + NaOH(aq) → NaCl(aq) + H2O(l)')], ans: ['n'], why: 'Neutralization is a double replacement: no numbers change.' },
+      { parts: [uf('Cl2(g) + 2NaBr(aq) → 2NaCl(aq) + Br2(aq)')], ans: ['y'], why: 'Cl goes 0 → −1 and Br goes −1 → 0: redox.' },
+      { parts: [uf('KCl(aq) + AgNO3(aq) → AgCl(s) + KNO3(aq)')], ans: ['n'], why: 'Double replacement: partners trade, numbers stay the same.' },
+      { parts: [uf('CH4(g) + 2O2(g) → CO2(g) + 2H2O(g)')], ans: ['y'], why: 'Combustion: O₂ is a lone element (0) that ends up −2. Redox.' },
+    ], [['y', 'Redox', COL.real], ['n', 'Not redox', COL.dim]], { multi: false, text: true }),
+  }, {
+    id: 'p-dh', prompt: [uf('2H2(g) + O2(g) → 2H2O(l)   ΔH = −572 kJ.   Which describes this reaction?')],
+    build: choice([['Exothermic: heat is released'], ['Endothermic: heat is absorbed']], 0, 'ΔH is negative, so heat leaves the reaction: exothermic.',
+      [null, 'Endothermic reactions have a positive ΔH. This one is negative.']),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

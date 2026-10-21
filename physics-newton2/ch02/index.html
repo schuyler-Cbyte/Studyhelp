@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pushing Against Friction · Newton's Second Law</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/phys.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Newton's Second Law, Chapter 2. Source: worksheet problems 1–3. Plan: books/physics-newton2/chapters.md.
+const CHAPTER = { number: 2, title: 'Pushing Against Friction', minutes: 8, language: 'en', next: '../ch03/' };
+
+/* ---------- problem boards ---------- */
+const FX0 = 1180, FY0 = 270;   // the free-body dot
+// Problem 1: the picture, givens and diagram. w(mark, offset) gives times; quick shows everything at once.
+function board1(p, w, quick) {
+  setup(p, 1, [['m', ' = 28.6 ', U('kg')], [...FL('app'), ' = 302 ', U('N'), '  →'], ['μ = 0.750']], ['a'], w('intro0'), quick);
+  floorLine(p, 330, 760, 390, w('pic'));
+  crateBox(p, 590, 390, 140, 120, w('pic', .2), '28.6 kg');
+  grow(fArrow(p, 400, 330, 0, 100, FC.app, null), w('pic', .6));
+  mx(p, ['302 ', U('N')], 450, 310, w('pic', .8), { size: 26, fill: FC.app, anchor: 'middle' });
+  const d = fbd(p, FX0, FY0, [['grav', 90, 85], ['norm', 270, 85]], w('gn'), { step: .3 });
+  d.app = grow(fArrow(p, FX0, FY0, 0, 151, FC.app, FL('app')), w('app'));
+  d.frict = grow(fArrow(p, FX0, FY0, 180, 105, FC.frict, FL('frict')), w('fr'));
+  return d;
+}
+// Problem 2: sled with the coach, pushed by two linemen.
+function board2(p, w, quick) {
+  setup(p, 2, [['m', ' = 300 ', U('kg')], ['μ = 0.800'], ['a', ' = 0.580 ', U('m/s²'), '  →']], [...FL('app')], w('intro0'), quick);
+  floorLine(p, 330, 760, 390, w('intro0', .6));
+  chalk(p, 'M520 380H700Q730 380 736 352M540 380V350M680 380V350M500 350H716V328H500Z', w('intro0', .8));
+  stickman(p, 610, 328, 90, w('intro0', 1.1), 'stand');
+  stickman(p, 440, 390, 130, w('intro0', 1.3), 'push');
+  tx(p, '×2', 400, 240, w('intro0', 1.6), { size: 26, fill: COL.dim, anchor: 'middle' });
+  const d = fbd(p, FX0, FY0, [['grav', 90, 70], ['norm', 270, 85], ['frict', 180, 150], ['app', 0, 210, [...FL('app'), ' = ?']]], w('fbd'), { step: .3 });
+  return d;
+}
+// Problem 3: a box dragged by a rope at constant velocity.
+function board3(p, w, quick) {
+  setup(p, 3, [[...FL('app'), ' = 405 ', U('N'), '  →'], ['v', ' = 0.670 ', U('m/s'), '  (constant)'], ['μ = 0.795']], ['m'], w('intro0'), quick);
+  floorLine(p, 330, 760, 390, w('intro0', .6));
+  crateBox(p, 470, 390, 130, 110, w('intro0', .8), 'box');
+  chalk(p, 'M535 340L640 300', w('intro0', 1), { color: COL.dim, w: 3 });
+  stickman(p, 680, 390, 140, w('intro0', 1.1), 'stand');
+  const d = fbd(p, FX0, FY0, [['grav', 90, 80], ['norm', 270, 85], ['app', 0, 150, [...FL('app'), ' = 405 ', U('N')]], ['frict', 180, 150]], w('intro0', 1.4), { step: .25, size: 28 });
+  return d;
+}
+const instant = () => .05;
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Floor problems', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Newton’s Laws · Chapter 2', 'Pushing Against Friction', 'worksheet problems 1, 2 and 3');
+  }],
+  ['p1set', 'Problem 1: the setup', (m) => {
+    const p = panel(0);
+    const w = (k, o = 0) => k === 'intro0' ? .1 + o : m(k, o);
+    board1(p, w, false);
+  }],
+  ['p1solve', 'Problem 1: solve', (m) => {
+    const p = panel(0);
+    const d = board1(p, instant, true);
+    eqs(p, [
+      [[...FL('grav'), ' = ', 'm·g', ' = (28.6)(9.8) ≈ 280 ', U('N')], m('g')],
+      [[...FL('norm'), ' = ', ...FL('grav'), ' ≈ 280 ', U('N')], m('n')],
+      [[...FL('frict'), ' = μ·', ...FL('norm'), ' = (0.750)(280) ≈ 210 ', U('N')], m('f')],
+      [[...FL('net'), ' = 302 − 210 ≈ 92 ', U('N'), '  →'], m('left')],
+      [['a', ' = ', ...FL('net'), ' / ', 'm', ' = 92 / 28.6'], m('a')],
+    ], 70, 540, 64, 32);
+    netCancel(p, d.app, d.frict, m('net'));
+    answerBox(p, ['a', ' = 3.21 ', U('m/s²'), '  →'], 900, 640, m('ans'), 44);
+    tx(p, 'to the right, the way the net force points', 1180, 740, m('ans', .5), { size: 24, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['p2set', 'Problem 2: the setup', (m) => {
+    const p = panel(0);
+    const w = (k, o = 0) => k === 'intro0' ? .1 + o : m(k, o);
+    const d = board2(p, w, false);
+    eqs(p, [[[...FL('net'), ' = ', 'm·a'], m('back')], [[...FL('app'), ' = ', ...FL('frict'), ' + ', ...FL('net')], m('stack', 3.2), { fill: COL.task }]], 70, 560, 70, 36);
+    // friction and the net force, tip to tail, match the push
+    const y = 412, gh = fArrow(p, FX0, FY0, 180, 150, FC.frict, null);
+    show(gh, m('stack', .2), .2); tw(gh._rot, { r: 0 }, m('stack', .3), .8); tw(gh, { y }, m('stack', .3), .8);
+    const nt = fArrow(p, FX0 + 150, y, 0, 60, FC.net, null, { dash: '12 8' }); grow(nt, m('stack', 1.3), .5);
+    tx(p, 'friction + net = push', FX0 - 24, y + 8, m('stack', 2), { size: 22, fill: COL.dim, anchor: 'end' });
+    tx(p, 'not to scale', 1530, 140, m('fbd', 1.5), { size: 20, fill: COL.faint, anchor: 'end' });
+  }],
+  ['q1', 'Quick check', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p2eq', prompt: ['Which equation gives the linemen’s push?'],
+    build: choice([[$m(...FL('app'), ' = ', ...FL('frict'), ' + ', 'm·a')], [$m(...FL('app'), ' = ', 'm·a')], [$m(...FL('app'), ' = ', ...FL('frict'), ' − ', 'm·a')]], 0,
+      ft('The push must cancel friction and still leave F_net = m·a to accelerate the sled.'),
+      [null, ft('That ignores friction. On grass with μ = 0.800, most of the push just cancels friction.'), ft('The push is bigger than friction, not smaller: F_app − F_frict = m·a, so F_app = F_frict + m·a.')]),
+  }], done) }],
+  ['p2do', 'Problem 2: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p2', prompt: ['Problem 2: fill in each step (newtons).'],
+    build: blanks([
+      ansRow(FL('grav'), '2940', 'N', 2940, 'F_grav = (300)(9.8) = 2940 N.', 'F_grav = m·g = (300)(9.8).'),
+      ansRow(FL('frict'), '2352', 'N', 2352, 'F_norm = 2940 N on level grass, so F_frict = 0.800 × 2940 = 2352 N.', 'F_frict = μ·F_norm, with F_norm = F_grav.'),
+      ansRow(FL('net'), '174', 'N', 174, 'F_net = m·a = (300)(0.580) = 174 N.', 'F_net = m·a with a = 0.580 m/s².'),
+      ansRow(FL('app'), '2526', 'N', 2526, 'F_app = 2352 + 174 = 2526 N, about 2.53 × 10³ N.', 'Add: F_app = F_frict + F_net.'),
+    ]),
+  }], done) }],
+  ['p3set', 'Problem 3: constant velocity', (m) => {
+    const p = panel(0);
+    const w = (k, o = 0) => k === 'intro0' ? .1 + o : m(k, o);
+    const d = board3(p, w, false);
+    netCancel(p, d.app, d.frict, m('bal'), null);
+    mx(p, ['Σ', 'F', ' = 0'], FX0 + 230, 360, m('bal', 1.6), { size: 34, fill: COL.task, anchor: 'middle' });
+    chalk(p, 'M64 234H262', m('speed'), { color: COL.task, w: 3, dur: .5 });
+    eqs(p, [
+      [['constant ', 'v', '  →  ', ...FL('frict'), ' = ', ...FL('app'), ' = 405 ', U('N')], m('const', 1.5)],
+      [[...FL('frict'), ' = μ·', ...FL('norm'), '  →  ', ...FL('norm'), ' = ', ...FL('frict'), ' / μ'], m('chain')],
+      [[...FL('norm'), ' = ', ...FL('grav'), ' = ', 'm·g', '  →  ', 'm', ' = ', ...FL('norm'), ' / ', 'g'], m('mass')],
+    ], 70, 550, 76, 32);
+  }],
+  ['p3do', 'Problem 3: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p3', prompt: ['Problem 3: work backwards.'],
+    build: blanks([
+      ansRow(FL('norm'), '509', 'N', 509.43, 'F_norm = 405 / 0.795 ≈ 509 N.', 'Divide friction (405 N) by μ = 0.795.'),
+      ansRow(['m'], '52.0', 'kg', 51.98, 'm = 509.4 / 9.8 ≈ 52.0 kg.', 'F_norm = m·g here, so m = F_norm ÷ 9.8.'),
+    ]),
+  }], done) }],
+  ['compare', 'Three problems, one chain', (m) => {
+    const p = panel(0);
+    const head = G(p, { o: 0 });
+    [['problem', 200], ['unknown', 400], ['the key step', 620]].forEach(([s, x]) => T(head, s, { x, y: 200, size: 26, fill: COL.dim, weight: 600 }));
+    show(head, .2);
+    path(p, 'M180 230H1440', { stroke: COL.faint, 'stroke-width': 2 });
+    const rows = [['1', 'a', 'forward: F_grav → F_frict → F_net = 302 − 210 → a = F_net / m', 'r1'],
+      ['2', 'F_app', 'F_app = F_frict + m·a', 'r2'], ['3', 'm', 'balanced: F_frict = F_app → F_norm = F_frict / μ → m = F_norm / g', 'r3']];
+    rows.forEach(([n, u, step, k], i) => {
+      const g = G(p, { o: 0, x: -20 }), y = 320 + i * 150;
+      T(g, n, { x: 230, y, size: 44, weight: 700, fill: COL.task, anchor: 'middle' });
+      subT(g, u, { x: 400, y, size: 40, weight: 600 });
+      subT(g, step, { x: 620, y, size: 28 });
+      tw(g, { o: 1, x: 0 }, m(k), .6);
+    });
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Level floor: F_norm = m·g and F_frict = μ·F_norm.', 'w1'], ['F_net = F_app − F_frict.', 'w2'],
+      ['Constant velocity: balanced, so F_frict = F_app.', 'w3'], ['Work forward or backward along one chain.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-a', prompt: ['A 15.0-kg box is pushed with 90.0 N across a level floor (μ = 0.400). Find its acceleration.'],
+    build: blanks([
+      ansRow(FL('grav'), '147', 'N', 147, 'F_grav = (15.0)(9.8) = 147 N.', 'F_grav = m·g.'),
+      ansRow(FL('frict'), '58.8', 'N', 58.8, 'F_frict = 0.400 × 147 = 58.8 N.', 'F_frict = μ·F_norm, and F_norm = F_grav here.'),
+      ansRow(FL('net'), '31.2', 'N', 31.2, 'F_net = 90.0 − 58.8 = 31.2 N.', 'Push minus friction.'),
+      ansRow(['a'], '2.08', 'm/s²', 2.08, 'a = 31.2 / 15.0 = 2.08 m/s².', 'a = F_net ÷ m.'),
+    ]),
+  }, {
+    id: 'p-f', prompt: ['A 10.0-kg crate on a level floor (μ = 0.250) must accelerate at 1.50 m/s². How hard must you push?'],
+    build: blanks([
+      ansRow(FL('frict'), '24.5', 'N', 24.5, 'F_frict = 0.250 × (10.0)(9.8) = 0.250 × 98 = 24.5 N.', 'F_norm = m·g = 98 N; multiply by μ.'),
+      ansRow(FL('net'), '15', 'N', 15, 'F_net = m·a = (10.0)(1.50) = 15.0 N.', 'F_net = m·a.'),
+      ansRow(FL('app'), '39.5', 'N', 39.5, 'F_app = 24.5 + 15.0 = 39.5 N.', 'Like problem 2: F_app = F_frict + F_net.'),
+    ]),
+  }, {
+    id: 'p-mu', prompt: ['A 60.0-N pull drags a 20.0-kg box across a level floor at constant velocity. Find μ.'],
+    build: blanks([
+      ansRow(FL('frict'), '60', 'N', 60, 'Constant velocity: balanced, so F_frict = F_app = 60.0 N.', 'Constant velocity means the forces balance.'),
+      ansRow(['μ'], '0.306', '', 0.30612, 'μ = F_frict / F_norm = 60.0 / 196 ≈ 0.306.', 'F_norm = (20.0)(9.8) = 196 N. Then μ = F_frict ÷ F_norm.'),
+    ]),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

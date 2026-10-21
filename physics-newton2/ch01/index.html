@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free-Body Diagrams · Newton's Second Law</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/phys.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Newton's Second Law, Chapter 1. Source: the worksheet's four-box template. Plan: books/physics-newton2/chapters.md.
+const CHAPTER = { number: 1, title: 'Free-Body Diagrams', minutes: 6, language: 'en', next: '../ch02/' };
+
+/* ---------- beats ---------- */
+const KINDS = [['grav', 'Gravity', 90, 'always straight down'], ['norm', 'Normal', 270, 'a surface pushing back, straight out of it'],
+  ['app', 'Applied', 0, 'a push or pull by a person or thing'], ['spring', 'Spring', 0, 'a stretched or squeezed spring'],
+  ['frict', 'Friction', 180, 'against the sliding'], ['tens', 'Tension', 270, 'a pull along a rope or cable'], ['drag', 'Drag (air)', 270, 'against motion through air']];
+const KC = { ...FC, spring: COL.dim, drag: FC.air };
+
+const BEATS = [
+  ['intro', 'Free-body diagrams', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Newton’s Laws · Chapter 1', 'Free-Body Diagrams', 'the four-box method behind every problem');
+  }],
+  ['board', 'The four boxes', (m) => {
+    const p = panel(0);
+    board4(p, .2, ['', '', '', '']);
+    const head = (s, x, y, k) => tx(p, s, x, y, m(k), { size: 34, fill: COL.task, anchor: 'middle', weight: 700 });
+    head('1  Draw the picture', 420, 200, 'pic'); tx(p, 'the object and what pushes or pulls it', 420, 260, m('pic', .4), { size: 26, fill: COL.dim, anchor: 'middle' });
+    head('2  Free-body diagram', 1180, 200, 'fbd'); tx(p, 'a dot with one arrow per force', 1180, 260, m('fbd', .4), { size: 26, fill: COL.dim, anchor: 'middle' });
+    const d = fbd(p, 1180, 360, [['grav', 90, 50, null], ['norm', 270, 50, null], ['app', 0, 70, null], ['frict', 180, 40, null]], m('fbd', 1), { step: .15 });
+    head('3  Equations', 420, 560, 'eq');
+    mx(p, ['Σ', 'F', ' = 0  ', U('when balanced')], 420, 650, m('eq', 1.5), { size: 38, anchor: 'middle' });
+    mx(p, ['Σ', 'F', ' = ', 'm·a', '  ', U('when unbalanced')], 420, 730, m('eq', 3.5), { size: 38, anchor: 'middle' });
+    head('4  Solutions', 1180, 560, 'sol'); tx(p, 'numbers in, unknown out', 1180, 640, m('sol', .4), { size: 26, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['forces', 'Seven kinds of force', (m) => {
+    const p = panel(0);
+    KINDS.forEach(([k, name, dir, what], i) => {
+      const y = 150 + i * 100, t = m(k === 'drag' ? 'drag' : k);
+      const g = G(p, { o: 0, x: -20 });
+      mk('rect', { x: 200, y: y - 34, width: 210, height: 52, rx: 8, fill: KC[k], 'fill-opacity': .18, stroke: KC[k], 'stroke-width': 2.5 }, g);
+      T(g, name, { x: 305, y: y + 2, size: 28, weight: 700, fill: KC[k], anchor: 'middle' });
+      const a = fArrow(g, 500 - 30 * Math.cos(dir * Math.PI / 180), y - 8 - 30 * Math.sin(dir * Math.PI / 180), dir, 60, KC[k], null, { w: 5 });
+      put(a, { o: 1 });
+      T(g, what, { x: 590, y: y + 2, size: 30, fill: COL.chalk });
+      tw(g, { o: k === 'spring' ? .45 : 1, x: 0 }, t, .5);
+    });
+  }],
+  ['dot', 'Picture to dot', (m) => {
+    const p = panel(0);
+    board4(p, .1);
+    floorLine(p, 90, 740, 360, m('crate'));
+    const crate = G(p, { o: 0 });
+    crateBox(crate, 420, 360, 150, 130, 0); show(crate, m('crate'), .4);
+    const man = G(p); stickman(man, 250, 360, 170, m('crate', .3), 'push');
+    motionArrow(p, 560, 210, 0, 120, 'moving', m('crate', 1));
+    tw(crate, { o: .35 }, m('shrink'), .6); tw(man, { o: .35 }, m('shrink'), .6);
+    const ghost = G(p, { x: 420, y: 295, o: 0, s: 1 });
+    mk('rect', { x: -75, y: -65, width: 150, height: 130, fill: 'none', stroke: COL.chalk, 'stroke-width': 4 }, ghost);
+    show(ghost, m('shrink'), .1); tw(ghost, { x: 1180, y: 270, s: .1 }, m('shrink', .1), 1.1); hide(ghost, m('shrink', 1.1), .2);
+    const d = fArrow(p, 1180, 270, 0, 0, COL.chalk, null);
+    const dotG = G(p, { o: 0 }); mk('circle', { cx: 1180, cy: 270, r: 13, fill: COL.chalk }, dotG); show(dotG, m('shrink', 1.1), .3);
+    [['grav', 90], ['norm', 270], ['app', 0], ['frict', 180]].forEach(([k, dir]) => grow(fArrow(p, 1180, 270, dir, k === 'frict' ? 110 : k === 'app' ? 160 : 110, FC[k], FL(k)), m(k)));
+    eqs(p, [[['Σ', 'F', SB('x'), ':  ', ...FL('app'), ' − ', ...FL('frict'), ' = ', 'm·a'], m('sum', .3)], [['Σ', 'F', SB('y'), ':  ', ...FL('norm'), ' − ', ...FL('grav'), ' = 0'], m('sumy')]], 90, 580, 80, 38);
+    tx(p, 'left–right: it speeds up', 1180, 600, m('sum', .6), { size: 28, fill: COL.dim, anchor: 'middle' });
+    tx(p, 'up–down: no vertical motion', 1180, 680, m('sumy', .3), { size: 28, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['q1', 'Quick check', (m) => {
+    const p = panel(0);
+    elevatorCar(p, 420, 230, 180, 170, .2);
+    tx(p, 'cable', 440, 180, .6, { size: 24, fill: COL.dim });
+  }, { ask: done => quiz({ x: 760, y: 150, w: 780, cls: 'side', maxH: 600 }, [{
+    id: 'c-elev', prompt: ['Which forces act on the elevator car?'],
+    build: choice([['Gravity and tension'], ['Gravity, normal and tension'], ['Tension only']], 0,
+      'Gravity pulls the car down and the cable’s tension pulls it up. Nothing touches it from below, so there is no normal force.',
+      [null, 'A normal force needs a surface pushing on the car. The car hangs from its cable; nothing pushes up from below.', 'Gravity acts on every object with mass, so it always gets an arrow.']),
+  }], done) }],
+  ['formulas', 'Sizing the arrows', (m) => {
+    const p = panel(0);
+    const cx = 400, cy = 420, k = 1.6;   // 1.6 px per newton
+    floorLine(p, 160, 640, cy + 50, .1);
+    const box = G(p, { o: 0 }); mk('rect', { x: cx - 50, y: cy - 50, width: 100, height: 100, fill: COL.board, stroke: COL.dim, 'stroke-width': 3 }, box);
+    T(box, '10.0 kg', { x: cx, y: cy + 10, size: 24, fill: COL.dim, anchor: 'middle' }); show(box, .1);
+    grow(fArrow(p, cx, cy + 50, 90, 98 * k, FC.grav, [...FL('grav'), ' = 98 ', U('N')]), m('wex'));
+    const nA = fArrow(p, cx, cy - 50, 270, 98 * k, FC.norm, [...FL('norm'), ' = 98 ', U('N')]); grow(nA, m('norm'));
+    const gh = fArrow(p, cx, cy - 50, 270, 98 * k, FC.norm, null); show(gh, m('turn'), .2);
+    tw(gh, { x: cx - 50, y: cy }, m('turn'), 1); tw(gh._rot, { r: 180 }, m('turn'), 1); resize(gh, 98 * k, 49 * k, m('turn', 1), .8);
+    hide(gh, m('fr', .4), .3);
+    grow(fArrow(p, cx - 50, cy, 180, 49 * k, FC.frict, [...FL('frict'), ' = 49 ', U('N')], { size: 26 }), m('fr'));
+    eqs(p, [
+      [[...FL('grav'), ' = ', 'm·g', '      ', 'g', ' = 9.8 ', U('m/s²')], m('wg'), { fill: FC.grav }],
+      [['= (10.0 ', U('kg'), ')(9.8 ', U('m/s²'), ') = 98 ', U('N')], m('wex')],
+      [[...FL('norm'), ' = ', ...FL('grav'), ' = 98 ', U('N'), '   ', U('(level floor)')], m('norm'), { fill: FC.norm }],
+      [[...FL('frict'), ' = μ·', ...FL('norm')], m('mu'), { fill: FC.frict }],
+      [['= (0.50)(98 ', U('N'), ') = 49 ', U('N')], m('fr')],
+    ], 780, 230, 92, 40);
+  }],
+  ['q2', 'Your turn', () => {
+    const p = panel(0);
+    board4(p, 0, undefined, true);
+    givens(p, [['m', ' = 40.0 ', U('kg')], ['μ = 0.300'], [U('level floor')]], 120, 220, .2, { size: 36, dy: 60 });
+    fbd(p, 1180, 285, [['grav', 90, 90], ['norm', 270, 90]], .4, { step: .2 });
+    eqs(p, [[[...FL('grav'), ' = ', 'm·g'], .8], [[...FL('norm'), ' = ', ...FL('grav')], 1], [[...FL('frict'), ' = μ·', ...FL('norm')], 1.2]]);
+  }, { ask: done => quiz(SOL, [{
+    id: 'c-sizes', prompt: ['Find both forces (in newtons).'],
+    build: blanks([
+      ansRow(FL('grav'), '392', 'N', 392, 'F_grav = m·g = (40.0)(9.8) = 392 N.', 'Multiply the mass by g = 9.8 m/s².'),
+      ansRow(FL('frict'), '117.6', 'N', 117.6, 'F_norm = F_grav = 392 N, so F_frict = 0.300 × 392 = 117.6 N, about 118 N.', 'On a level floor F_norm = F_grav. Then multiply by μ = 0.300.'),
+    ]),
+  }], done) }],
+  ['net', 'Balanced or not', (m) => {
+    const p = panel(0), k = 1.2;
+    tx(p, 'balanced', 160, 170, m('bal'), { size: 32, fill: COL.dim, weight: 700 });
+    const a1 = fArrow(p, 560, 250, 0, 150 * k, FC.app, FL('app')), f1 = fArrow(p, 560, 250, 180, 150 * k, FC.frict, FL('frict'));
+    const d1 = G(p, { o: 0 }); mk('circle', { cx: 560, cy: 250, r: 13, fill: COL.chalk }, d1);
+    show(d1, m('bal')); grow(a1, m('bal', .2)); grow(f1, m('bal', .5));
+    netCancel(p, a1, f1, m('bal', 1.6), null);
+    mx(p, ['Σ', 'F', ' = 0'], 1060, 270, m('zero'), { size: 44, fill: COL.task });
+    tx(p, 'at rest, or constant velocity', 1060, 330, m('still'), { size: 28, fill: COL.chalk });
+    tx(p, 'unbalanced', 160, 520, m('unbal'), { size: 32, fill: COL.dim, weight: 700 });
+    const a2 = fArrow(p, 560, 600, 0, 240 * k, FC.app, FL('app')), f2 = fArrow(p, 560, 600, 180, 140 * k, FC.frict, FL('frict'));
+    const d2 = G(p, { o: 0 }); mk('circle', { cx: 560, cy: 600, r: 13, fill: COL.chalk }, d2);
+    show(d2, m('unbal')); grow(a2, m('unbal', .2)); grow(f2, m('unbal', .5));
+    netCancel(p, a2, f2, m('left'));
+    mx(p, ['Σ', 'F', ' = ', 'm·a'], 1060, 620, m('ma'), { size: 44, fill: COL.task });
+    tx(p, 'a points along the net force →', 1060, 680, m('dir'), { size: 28, fill: COL.chalk });
+  }],
+  ['q3', 'Quick check', (m) => {
+    const p = panel(0);
+    floorLine(p, 300, 1300, 400, .1);
+    crateBox(p, 700, 400, 150, 120, .3);
+    motionArrow(p, 800, 250, 0, 160, '2 m/s, steady', .6);
+  }, { ask: done => quiz(LOW, [{
+    id: 'c-const', prompt: ['A box slides at a steady 2 m/s. What is the net force on it?'],
+    build: choice([['Zero: the forces are balanced'], ['Forward, to keep it moving'], ['Backward, from friction']], 0,
+      'Constant velocity means no acceleration, so ΣF = m·0 = 0. Whatever pushes it forward exactly matches friction.',
+      [null, 'Moving doesn’t need a net force; only speeding up or slowing down does. At constant velocity the forces balance.', 'Friction acts, but the push matches it. Constant velocity means the net force is zero.']),
+  }], done) }],
+  ['steps', 'Five steps', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Draw the picture, then shrink the object to a dot.', 's1'], ['Draw an arrow for every force.', 's2'],
+      ['Sizes: F_grav = m·g,  F_frict = μ·F_norm.', 's3'], ['Along the motion: F_net = m·a  (or 0 at constant velocity).', 's4'], ['Solve for the unknown.', 's5']], 190, 120, 34);
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['A dot and one arrow per force.', 'w1'], ['F_grav = m·g, with g = 9.8 m/s².', 'w2'],
+      ['F_frict = μ·F_norm.', 'w3'], ['Balanced: ΣF = 0.  Unbalanced: ΣF = m·a.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-bal', prompt: ['Balanced or unbalanced?'],
+    build: grid([
+      { parts: ['A car cruises at a steady 25 m/s on a straight road.'], ans: ['b'], why: 'Constant velocity: no acceleration, so the forces balance.' },
+      { parts: ['A book rests on a table.'], ans: ['b'], why: 'At rest and staying at rest: the normal force matches gravity.' },
+      { parts: ['A sled speeds up as it is pulled.'], ans: ['u'], why: 'Speeding up is acceleration, so there is a net force.' },
+      { parts: ['A skydiver falls faster and faster.'], ans: ['u'], why: 'Gravity is bigger than air resistance, so the skydiver accelerates down.' },
+      { parts: ['An elevator rises at a constant speed.'], ans: ['b'], why: 'Constant speed in a straight line: tension equals gravity.' },
+      { parts: ['A puck slows down on rough ice.'], ans: ['u'], why: 'Slowing down is acceleration too (backward), caused by friction.' },
+    ], [['b', 'Balanced', COL.whole], ['u', 'Unbalanced', COL.task]], { multi: false, text: true }),
+  }, {
+    id: 'p-full', prompt: ['A 25.0-kg box is pushed with 150 N across a level floor (μ = 0.400). Fill in each step.'],
+    build: blanks([
+      ansRow(FL('grav'), '245', 'N', 245, 'F_grav = (25.0)(9.8) = 245 N.', 'F_grav = m·g with g = 9.8 m/s².'),
+      ansRow(FL('frict'), '98', 'N', 98, 'F_norm = 245 N, so F_frict = 0.400 × 245 = 98.0 N.', 'F_frict = μ·F_norm, and F_norm = F_grav on a level floor.'),
+      ansRow(FL('net'), '52', 'N', 52, 'F_net = 150 − 98 = 52.0 N, forward.', 'The push and friction point opposite ways: subtract.'),
+      ansRow(['a'], '2.08', 'm/s²', 2.08, 'a = F_net/m = 52.0/25.0 = 2.08 m/s².', 'a = F_net ÷ m.'),
+    ]),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

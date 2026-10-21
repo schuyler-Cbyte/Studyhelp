@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Up and Down · Newton's Second Law</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/phys.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+// Newton's Second Law, Chapter 3. Source: worksheet problems 4, 6 and 8. Plan: books/physics-newton2/chapters.md.
+const CHAPTER = { number: 3, title: 'Up and Down', minutes: 8, language: 'en', next: '../ch04/' };
+
+const FX0 = 1180, FY0 = 262;
+const tower = (p, t0) => {
+  chalk(p, 'M520 130V392M640 130V392M520 170L640 210M640 170L520 210M520 250L640 290M640 250L520 290', t0, { color: COL.faint, w: 3 });
+  chalk(p, 'M500 300H660V340H500Z', t0 + .3);
+  stickman(p, 580, 300, 80, t0 + .5, 'stand');
+};
+const skydiver = (p, t0) => {
+  chalk(p, 'M470 210Q580 90 690 210Q580 180 470 210Z', t0, { color: COL.real });
+  chalk(p, 'M474 208L556 288M686 208L604 288', t0 + .3, { color: COL.dim, w: 2 });
+  stickman(p, 580, 392, 120, t0 + .4, 'arms');
+};
+// One small free-body diagram for the comparison: [up key, up length, down length, a direction].
+function miniFbd(p, x, y, upKey, up, down, t0, title, aUp) {
+  tx(p, title, x, 160, t0, { size: 28, weight: 700, anchor: 'middle' });
+  const d = fbd(p, x, y, [[upKey, 270, up], ['grav', 90, down]], t0 + .2, { step: .2, size: 26 });
+  const a = fArrow(p, x + 150, y + (aUp ? 50 : -50), aUp ? 270 : 90, 100, FC.net, ['a'], { dash: '12 8', size: 28 });
+  grow(a, t0 + .9);
+  return d;
+}
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', 'Vertical problems', (m) => {
+    const p = panel(0);
+    introCard(p, m, 'Newton’s Laws · Chapter 3', 'Up and Down', 'worksheet problems 4, 6 and 8');
+  }],
+  ['vert', 'Gravity against one force', (m) => {
+    const p = panel(0);
+    const col = (x, up, down, mark, txt) => {
+      const d = fbd(p, x, 380, [['norm', 270, up, ['up']], ['grav', 90, down, FL('grav')]], m(mark), { step: .25, size: 26 });
+      tx(p, txt, x, 640, m(mark, .7), { size: 28, fill: COL.task, anchor: 'middle', weight: 600 });
+    };
+    col(330, 180, 110, 'up', 'a points up');
+    col(800, 140, 140, 'eq', 'balanced');
+    col(1270, 90, 160, 'down', 'a points down');
+    mx(p, ['(force along ', 'a', ') − (force against ', 'a', ') = ', 'm·a'], 800, 730, m('rule'), { size: 38, anchor: 'middle' });
+    tx(p, 'tension or normal = gravity only when balanced', 800, 800, m('warn'), { size: 28, fill: COL.dim, anchor: 'middle' });
+  }],
+  ['p4', 'Problem 4: the elevator', (m) => {
+    const p = panel(0);
+    setup(p, 4, [[...FL('tens'), ' = 6580 ', U('N'), '  ↑'], ['m', ' = 521 ', U('kg')], [U('starts at rest')]], ['a'], .1);
+    elevatorCar(p, 600, 230, 140, 140, .8);
+    const d = fbd(p, FX0, FY0 + 10, [['tens', 270, 150], ['grav', 90, 116]], m('fbd'), { step: .4 });
+    eqs(p, [
+      [[...FL('grav'), ' = ', 'm·g', ' = (521)(9.8) ≈ 5106 ', U('N')], m('g')],
+      [[...FL('net'), ' = ', ...FL('tens'), ' − ', ...FL('grav'), ' = 6580 − 5106 ≈ 1474 ', U('N'), ' ↑'], m('left')],
+      [['a', ' = ', ...FL('net'), ' / ', 'm', ' = 1474 / 521'], m('a')],
+    ], 70, 550, 76, 32);
+    netCancel(p, d.tens, d.grav, m('net'));
+    answerBox(p, ['a', ' = 2.83 ', U('m/s²'), '  ↑'], 900, 640, m('ans'), 44);
+  }],
+  ['q1', 'Quick check', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-rest', prompt: ['Hanging at rest, before the pull: what was the tension?'],
+    build: choice([[$m('5106 ', U('N'), ', equal to ', ...FL('grav'))], [$m('6580 ', U('N'))], [$m('0 ', U('N'))]], 0,
+      ft('At rest the forces balance: F_tens = F_grav = 5106 N. Only the extra 1474 N makes it accelerate.'),
+      [null, ft('6580 N is the tension while it accelerates. At rest nothing accelerates, so the tension only matches gravity.'), 'With no tension the elevator would fall. Holding it still takes a pull equal to its weight.']),
+  }], done) }],
+  ['p6set', 'Problem 6: the Giant Drop', (m) => {
+    const p = panel(0);
+    setup(p, 6, [['m', ' = 52.1 ', U('kg')], ['a', ' = 27.4 ', U('m/s²'), '  ↑']], [...FL('norm')], .1);
+    tower(p, .8);
+    motionArrow(p, 700, 250, 90, 70, '', m('still'));
+    tx(p, 'moving down,', 712, 280, m('still', .2), { size: 22, fill: COL.dim });
+    tx(p, 'slowing', 712, 306, m('still', .2), { size: 22, fill: COL.dim });
+    const Y = 340;
+    fbd(p, FX0, Y, [['norm', 270, 180, [...FL('norm'), ' = ?']], ['grav', 90, 47]], m('fbd'), { step: .4 });
+    mx(p, ['up is +:  ', ...FL('norm'), ' − ', ...FL('grav'), ' = ', 'm·a'], 70, 560, m('pos'), { size: 34 });
+    mx(p, [...FL('norm'), ' = ', ...FL('grav'), ' + ', 'm·a'], 70, 640, m('stack', 2.4), { size: 34, fill: COL.task });
+    // gravity flipped up, then m·a on top of it: together as tall as the normal force
+    const gg = fArrow(p, FX0, Y, 90, 47, FC.grav, null);
+    show(gg, m('stack', .2), .2); tw(gg._rot, { r: 270 }, m('stack', .3), .8); tw(gg, { x: FX0 + 120 }, m('stack', .3), .8);
+    grow(fArrow(p, FX0 + 120, Y - 47, 270, 133, FC.net, ['m·a'], { dash: '12 8', size: 28 }), m('stack', 1.3));
+    chalk(p, `M${FX0 + 30} 160H${FX0 + 140}`, m('stack', 2.2), { color: COL.faint, w: 2 });
+    tx(p, 'not to scale', 1530, 140, m('fbd', 1), { size: 20, fill: COL.faint, anchor: 'end' });
+  }],
+  ['p6do', 'Problem 6: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p6', prompt: ['Problem 6: fill in each step (newtons).'],
+    build: blanks([
+      ansRow(FL('grav'), '510.6', 'N', 510.58, 'F_grav = (52.1)(9.8) ≈ 510.6 N.', 'F_grav = m·g.'),
+      ansRow(FL('net'), '1427.5', 'N', 1427.54, 'F_net = m·a = (52.1)(27.4) ≈ 1427.5 N, upward.', 'F_net = m·a with a = 27.4 m/s².'),
+      ansRow(FL('norm'), '1938', 'N', 1938.12, 'F_norm = 510.6 + 1427.5 ≈ 1938 N, about 1.94 × 10³ N.', 'Up is positive: F_norm = F_grav + F_net.'),
+    ]),
+  }], done) }],
+  ['p8set', 'Problem 8: the skydiver', (m) => {
+    const p = panel(0);
+    setup(p, 8, [['m', ' = 67.2 ', U('kg')], ['a', ' = 3.29 ', U('m/s²'), '  ↓']], [...FL('air')], .1);
+    skydiver(p, .8);
+    const d = fbd(p, FX0, FY0 - 20, [['air', 270, 88, [...FL('air'), ' = ?']], ['grav', 90, 132]], m('fbd'), { step: .4 });
+    mx(p, ['down is +:  ', ...FL('grav'), ' − ', ...FL('air'), ' = ', 'm·a'], 70, 560, m('pos'), { size: 34 });
+    netCancel(p, d.grav, d.air, m('net'));
+    mx(p, [...FL('air'), ' = ', ...FL('grav'), ' − ', 'm·a'], 70, 640, m('solve'), { size: 34, fill: COL.task });
+  }],
+  ['p8do', 'Problem 8: solve', () => {}, { ask: done => quiz(SOL, [{
+    id: 'c-p8', prompt: ['Problem 8: fill in each step (newtons).'],
+    build: blanks([
+      ansRow(FL('grav'), '658.6', 'N', 658.56, 'F_grav = (67.2)(9.8) ≈ 658.6 N.', 'F_grav = m·g.'),
+      ansRow(FL('net'), '221.1', 'N', 221.09, 'F_net = (67.2)(3.29) ≈ 221.1 N, downward.', 'F_net = m·a with a = 3.29 m/s².'),
+      ansRow(FL('air'), '437', 'N', 437.47, 'F_air = 658.6 − 221.1 ≈ 437 N.', 'Down is positive: F_air = F_grav − F_net.'),
+    ]),
+  }], done) }],
+  ['compare', 'All three', (m) => {
+    const p = panel(0);
+    miniFbd(p, 330, 420, 'tens', 150, 116, m('c1'), 'elevator', true);
+    miniFbd(p, 800, 420, 'norm', 180, 50, m('c2'), 'Giant Drop', true);
+    miniFbd(p, 1270, 420, 'air', 88, 132, m('c3'), 'skydiver', false);
+    mx(p, ['(bigger force) − (smaller force) = ', 'm·a'], 800, 760, m('rule'), { size: 40, anchor: 'middle', fill: COL.task });
+  }],
+  ['wrap', 'Summary', (m) => {
+    const p = panel(0);
+    wrapList(p, m, [['Vertical: gravity against one upward force.', 'w1'], ['Take the direction of a as positive.', 'w2'],
+      ['Bigger force − smaller force = m·a.', 'w3'], ['F_tens or F_norm = m·g only when balanced.', 'w4']]);
+  }],
+  ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
+    id: 'p-bucket', prompt: ['A rope lifts a 12.0-kg bucket with an upward acceleration of 1.50 m/s². Find the tension.'],
+    build: blanks([
+      ansRow(FL('grav'), '117.6', 'N', 117.6, 'F_grav = (12.0)(9.8) = 117.6 N.', 'F_grav = m·g.'),
+      ansRow(FL('tens'), '135.6', 'N', 135.6, 'Up is positive: F_tens = 117.6 + (12.0)(1.50) = 117.6 + 18.0 = 135.6 N.', 'Like problem 4: F_tens − F_grav = m·a, so F_tens = F_grav + m·a.'),
+    ]),
+  }, {
+    id: 'p-floor', prompt: ['An elevator accelerates downward at 2.00 m/s². Find the normal force from the floor on an 80.0-kg rider.'],
+    build: blanks([
+      ansRow(FL('norm'), '624', 'N', 624, 'Down is positive: F_grav − F_norm = m·a, so F_norm = 784 − 160 = 624 N. The rider feels lighter.', 'F_grav = 784 N and m·a = 160 N. With a downward, F_norm = F_grav − m·a.'),
+    ]),
+  }, {
+    id: 'p-term', prompt: ['Later the skydiver falls at a constant speed. How does the air resistance compare with gravity?'],
+    build: choice([['Equal to gravity'], ['Less than gravity'], ['Greater than gravity']], 0,
+      'Constant speed means a = 0, so the forces balance: F_air = F_grav ≈ 659 N.',
+      [null, 'Less than gravity would still accelerate the skydiver downward, like in problem 8.', 'Greater than gravity would slow the skydiver down. At constant speed they are equal.']),
+  }], done, PRACT) }],
+  ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>
