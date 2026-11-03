@@ -21,6 +21,20 @@
       "hue": "#f4a48c"
     },
     {
+      "slug": "chem-exam3",
+      "title": "Chem Exam 3",
+      "subtitle": "Your Exam 3 practice sheet in 9 chapters: polyatomic ions, limiting reactants by dimensional analysis, ionic equations, solids on the left, periodic trends and a practice exam",
+      "status": "Pilot / in review",
+      "href": "chem-exam3/",
+      "chapters": {
+        "available": 9,
+        "planned": 9
+      },
+      "note": "All chapters awaiting your review; none approved yet. Check with your teacher: the phosphite charge and how neon is ranked.",
+      "updated": "2026-11-03",
+      "hue": "#f0b45a"
+    },
+    {
       "slug": "chem152-exam2",
       "title": "CHEM 152 Exam 2",
       "subtitle": "Every problem on the Exam 2 review sheet in 8 chapters: percent composition, electron configurations and boxes, balancing, naming and empirical formula",
