@@ -25,6 +25,9 @@ h1 { margin: 0 0 10px; font: 400 clamp(34px, 6vw, 56px)/1.1 var(--book); }
 .card:hover, .card:focus-visible { border-color: var(--chalk); transform: translateY(-2px); outline: none; }
 .spine { height: 6px; border-radius: 3px; background: var(--c, var(--dim)); }
 .card h2 { margin: 4px 0 0; font: 400 26px/1.2 var(--book); }
+.dates { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 600; color: var(--chalk); }
+.dates .test { color: #f0b45a; }
+.dates .test.past { color: var(--dim); font-weight: 400; }
 .card p { margin: 0; color: var(--dim); font-size: 15px; }
 .card .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; font-size: 14px; color: var(--dim); }
 .badge { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1.5px solid var(--s); color: var(--s); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
@@ -40,7 +43,7 @@ footer { margin-top: 48px; font-size: 14px; color: var(--faint); }
 <main>
   <p class="kicker">Papermorph · animated reviews</p>
   <h1>Study guides</h1>
-  <p class="lede">Animated, narrated study guides. Each one works through the material step by step on the board, with quick checks along the way. Pick a course to start.</p>
+  <p class="lede">Animated, narrated study guides. Each one works through the material step by step on the board, with quick checks along the way. Newest guides come first, and each card shows its date.</p>
   <ul class="shelf" id="shelf" aria-live="polite"></ul>
   <div class="empty" id="empty" hidden>No study guides yet.</div>
   <div class="error" id="error" hidden></div>
@@ -52,6 +55,7 @@ footer { margin-top: 48px; font-size: 14px; color: var(--faint); }
 // e.g. a GitHub Pages project URL; an older "/<slug>/" entry is accepted and made relative. Each entry:
 //   { "slug": "lowercase-slug", "title": "...", "subtitle": "...", "status": "Draft" | "Pilot / in review" | "Ready",
 //     "href": "<slug>/", "chapters": { "available": 1, "planned": 8 }, "note": "...", "updated": "YYYY-MM-DD", "hue": "#rrggbb" }
+// Optional: "testDate": "YYYY-MM-DD", only when the test date is known.
 const STATUS = { 'Draft': 'var(--draft)', 'Pilot / in review': 'var(--pilot)', 'Ready': 'var(--ready)' };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -61,13 +65,32 @@ const valid = b => b && typeof b === 'object'
   && Object.hasOwn(STATUS, b.status)
   && typeof b.href === 'string' && /^\/?[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(b.href);
 
+// 'YYYY-MM-DD' as a local date, so it never shifts a day with the time zone; null when malformed.
+function day(s) {
+  const m = typeof s === 'string' && s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+const fmt = (d, opts) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', ...opts });
+
 function card(b) {
   const a = el('a', 'card');
   a.href = b.href.replace(/^\//, '');
   a.setAttribute('aria-label', `${b.title} (${b.status})`);
   const spine = el('div', 'spine');
   if (typeof b.hue === 'string' && /^#[0-9a-f]{6}$/i.test(b.hue)) spine.style.setProperty('--c', b.hue);
-  a.append(spine, el('h2', '', b.title));
+  a.append(spine);
+  const made = day(b.updated), test = day(b.testDate);
+  if (made || test) {
+    const dates = el('div', 'dates');
+    if (made) dates.append(el('span', '', `Updated ${fmt(made)}`));
+    if (test) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const past = test < today;
+      dates.append(el('span', past ? 'test past' : 'test', `${past ? 'Test was' : 'Test'} ${fmt(test, { weekday: 'short' })}`));
+    }
+    a.append(dates);
+  }
+  a.append(el('h2', '', b.title));
   if (typeof b.subtitle === 'string') a.append(el('p', '', b.subtitle));
   if (typeof b.note === 'string') a.append(el('p', '', b.note));
   const foot = el('div', 'foot');
@@ -77,7 +100,6 @@ function card(b) {
   const c = b.chapters;
   if (c && Number.isInteger(c.available)) foot.append(el('span', '', Number.isInteger(c.planned)
     ? `${c.available} of ${c.planned} chapters built` : `${c.available} chapter${c.available === 1 ? '' : 's'}`));
-  if (typeof b.updated === 'string') foot.append(el('span', '', `Updated ${b.updated}`));
   a.append(foot);
   const li = el('li');
   li.append(a);
@@ -89,7 +111,8 @@ fetch('bookshelf.json', { cache: 'no-store' })
   .then(data => {
     const books = Array.isArray(data?.books) ? data.books : [];
     const good = books.filter(valid);
-    $('shelf').replaceChildren(...good.map(card));
+    const stamp = b => day(b.updated)?.getTime() ?? 0;
+    $('shelf').replaceChildren(...[...good].sort((x, y) => stamp(y) - stamp(x)).map(card));   // newest first; equal dates keep catalog order
     $('empty').hidden = good.length > 0;
     const skipped = books.length - good.length;
     if (skipped) { $('error').hidden = false; $('error').textContent = `${skipped} catalog entr${skipped === 1 ? 'y was' : 'ies were'} skipped because a field is missing or invalid.`; }
