@@ -1,237 +1,237 @@
 window.TIMINGS = {
  "intro": {
-  "dur": 16.356,
+  "dur": 14.688,
   "marks": {
-   "sub": 7.818,
-   "note": 11.217
+   "sub": 7.513,
+   "note": 10.69
   },
   "cues": [
    [
-    0.0,
-    "Chapter seven: write the formulas for sulfur hexafluoride, lead four oxide, and aluminum nitrate."
+    0.104,
+    "Chapter eight: write the formulas for sulfur hexafluoride, lead four oxide, and aluminum nitrate."
    ],
    [
-    7.818,
+    7.513,
     "This time we go from the name back to the formula."
    ],
    [
-    11.217,
+    10.69,
     "This is the standard method, the same one used in your other review book."
    ]
   ]
  },
  "sf6": {
-  "dur": 20.125,
+  "dur": 17.568,
   "marks": {
-   "mol": 2.334,
-   "s": 9.747,
-   "hexa": 13.711,
-   "f": 17.5
+   "mol": 1.836,
+   "s": 9.375,
+   "hexa": 13.073,
+   "f": 16.133
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "Sulfur hexafluoride."
    ],
    [
-    2.334,
+    1.836,
     "Sulfur and fluorine are both nonmetals, so it's molecular, and the prefixes give the subscripts directly."
    ],
    [
-    9.747,
+    9.375,
     "Sulfur has no prefix, so there's one sulfur."
    ],
    [
-    13.711,
+    13.073,
     "Hexa means six, so six fluorines."
    ],
    [
-    17.5,
+    16.133,
     "S, F six."
    ]
   ]
  },
  "q1": {
-  "dur": 3.859,
+  "dur": 2.688,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.133,
     "Write the subscripts."
    ]
   ]
  },
  "pb": {
-  "dur": 19.569,
+  "dur": 17.688,
   "marks": {
-   "iv": 1.924,
-   "ox": 5.538,
-   "two": 10.721,
-   "formula": 14.605
+   "iv": 1.51,
+   "ox": 5.612,
+   "two": 10.404,
+   "formula": 14.102
   },
   "cues": [
    [
-    0.0,
+    0.091,
     "Lead four oxide."
    ],
    [
-    1.924,
+    1.51,
     "The Roman numeral four tells you lead is four plus."
    ],
    [
-    5.538,
+    5.612,
     "Oxide is two minus."
    ],
    [
-    7.727,
+    7.513,
     "One oxide only cancels half of it."
    ],
    [
-    10.721,
+    10.404,
     "Two oxides make four minus, which balances."
    ],
    [
-    14.605,
+    14.102,
     "One lead and two oxygens: P, B, O two."
    ]
   ]
  },
  "q2": {
-  "dur": 3.633,
+  "dur": 2.376,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.133,
     "Pick the formula."
    ]
   ]
  },
  "al": {
-  "dur": 25.523,
+  "dur": 23.976,
   "marks": {
-   "al": 1.954,
-   "no3": 6.753,
-   "three": 11.147,
-   "formula": 14.661,
-   "paren": 19.67
+   "al": 1.562,
+   "no3": 6.458,
+   "three": 10.625,
+   "formula": 14.258,
+   "paren": 18.932
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "Aluminum nitrate."
    ],
    [
-    1.954,
+    1.562,
     "Aluminum is always three plus, so its name needs no numeral."
    ],
    [
-    6.753,
+    6.458,
     "Nitrate, N, O three, is one minus."
    ],
    [
-    11.147,
+    10.625,
     "It takes three nitrates to cancel three plus."
    ],
    [
-    14.661,
+    14.258,
     "Write aluminum, then nitrate in brackets, with a three outside."
    ],
    [
-    19.67,
+    18.932,
     "The brackets keep the nitrate group whole."
    ],
    [
-    22.624,
+    21.888,
     "Never change the three inside it."
    ]
   ]
  },
  "q3": {
-  "dur": 3.633,
+  "dur": 2.376,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.133,
     "Pick the formula."
    ]
   ]
  },
  "wrap": {
-  "dur": 22.998,
+  "dur": 20.688,
   "marks": {
-   "w1": 1.514,
-   "w2": 5.838,
-   "w3": 11.796,
-   "w4": 15.59,
-   "end": 20.139
+   "w1": 1.016,
+   "w2": 5.143,
+   "w3": 10.911,
+   "w4": 14.492,
+   "end": 18.503
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "To sum up."
    ],
    [
-    1.514,
+    1.016,
     "For molecular names, the prefixes give the subscripts."
    ],
    [
-    5.838,
+    5.143,
     "For ionic names, find each charge."
    ],
    [
-    9.212,
+    8.359,
     "A Roman numeral gives the metal's."
    ],
    [
-    11.796,
+    10.911,
     "Use the fewest ions that make the total charge zero."
    ],
    [
-    15.59,
+    14.492,
     "When you need more than one polyatomic ion, use brackets."
    ],
    [
-    20.139,
+    18.503,
     "Now try the chapter practice."
    ]
   ]
  },
  "final1": {
-  "dur": 4.253,
+  "dur": 3.192,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Chapter practice."
    ],
    [
-    1.899,
+    1.654,
     "Three more formulas."
    ]
   ]
  },
  "finish": {
-  "dur": 4.328,
+  "dur": 3.0,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Well done."
    ],
    [
-    1.474,
+    1.081,
     "That's the end of chapter seven."
    ]
   ]

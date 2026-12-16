@@ -1,306 +1,306 @@
 window.TIMINGS = {
  "intro": {
-  "dur": 22.68,
+  "dur": 17.712,
   "marks": {
-   "sub": 4.154,
-   "note": 17.201
+   "sub": 3.659,
+   "note": 13.529
   },
   "cues": [
    [
-    0.0,
-    "Chapter six: name the four formulas on your sheet."
+    0.104,
+    "Chapter seven: name the four formulas on your sheet."
    ],
    [
-    4.154,
+    3.659,
     "F, E, N."
    ],
    [
-    6.663,
+    5.612,
     "A, G two, C, O three."
    ],
    [
-    10.328,
+    8.659,
     "C, U, N, O three, twice."
    ],
    [
-    14.857,
+    11.328,
     "And N, F three."
    ],
    [
-    17.201,
+    13.529,
     "This is the standard naming method, the same one used in your other review book."
    ]
   ]
  },
  "sort": {
-  "dur": 19.755,
+  "dur": 17.688,
   "marks": {
-   "four": 4.214,
-   "ionic": 6.133,
-   "mol": 13.052
+   "four": 3.034,
+   "ionic": 4.492,
+   "mol": 11.172
   },
   "cues": [
    [
-    0.0,
+    0.143,
     "First, decide what kind of compound each one is."
    ],
    [
-    4.214,
+    3.034,
     "Look at the elements."
    ],
    [
-    6.133,
+    4.492,
     "Iron, silver and copper are metals, so the first three are ionic, and we name their ions."
    ],
    [
-    13.052,
+    11.172,
     "N, F three has only nonmetals, so it's molecular, and we use prefixes."
    ]
   ]
  },
  "fen": {
-  "dur": 20.835,
+  "dur": 19.584,
   "marks": {
-   "n3": 2.509,
-   "fe3": 7.403,
-   "roman": 12.377,
-   "name": 18.421
+   "n3": 2.253,
+   "fe3": 6.875,
+   "roman": 11.602,
+   "name": 17.604
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "F, E, N."
    ],
    [
-    2.509,
+    2.253,
     "Nitrogen alone, as nitride, has a three minus charge."
    ],
    [
-    7.403,
+    6.875,
     "The total charge must be zero, so this iron must be three plus."
    ],
    [
-    12.377,
+    11.602,
     "Iron can be two plus or three plus, so the name shows the charge as a Roman numeral."
    ],
    [
-    18.421,
+    17.604,
     "Iron three nitride."
    ]
   ]
  },
  "q1": {
-  "dur": 4.599,
+  "dur": 3.288,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.091,
     "Quick check."
    ],
    [
-    1.519,
+    1.159,
     "Name F, E, N."
    ]
   ]
  },
  "ag": {
-  "dur": 22.994,
+  "dur": 20.232,
   "marks": {
-   "co3": 3.664,
-   "ag": 11.512,
-   "fixed": 16.176,
-   "name": 20.74
+   "co3": 3.099,
+   "ag": 10.182,
+   "fixed": 14.961,
+   "name": 18.802
   },
   "cues": [
    [
-    0.0,
+    0.091,
     "A, G two, C, O three."
    ],
    [
-    3.664,
+    3.099,
     "C, O three is carbonate, a polyatomic ion with a two minus charge."
    ],
    [
-    9.463,
+    8.893,
     "It keeps its own name."
    ],
    [
-    11.512,
+    10.182,
     "Each silver is one plus, and two of them cancel the two minus."
    ],
    [
-    16.176,
+    14.961,
     "Silver is always one plus, so there's no Roman numeral."
    ],
    [
-    20.74,
+    18.802,
     "Silver carbonate."
    ]
   ]
  },
  "cu": {
-  "dur": 23.409,
+  "dur": 19.392,
   "marks": {
-   "no3": 4.529,
-   "cu": 13.287,
-   "roman": 15.906,
-   "name": 21.095
+   "no3": 2.839,
+   "cu": 10.482,
+   "roman": 12.656,
+   "name": 17.656
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "C, U, N, O three, twice."
    ],
    [
-    4.529,
+    2.839,
     "N, O three is nitrate, one minus."
    ],
    [
-    8.348,
+    6.172,
     "The two outside the brackets means two nitrates: two minus in all."
    ],
    [
-    13.287,
+    10.482,
     "So copper must be two plus."
    ],
    [
-    15.906,
+    12.656,
     "Copper can be one plus or two plus, so we write a Roman numeral two."
    ],
    [
-    21.095,
+    17.656,
     "Copper two nitrate."
    ]
   ]
  },
  "q2": {
-  "dur": 3.639,
+  "dur": 2.448,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.146,
     "Copper's charge."
    ]
   ]
  },
  "nf3": {
-  "dur": 25.018,
+  "dur": 20.328,
   "marks": {
-   "mol": 2.149,
-   "pre": 8.463,
-   "first": 13.856,
-   "tri": 18.24,
-   "name": 22.379
+   "mol": 1.641,
+   "pre": 6.979,
+   "first": 11.289,
+   "tri": 15.013,
+   "name": 18.359
   },
   "cues": [
    [
-    0.0,
+    0.091,
     "N, F three."
    ],
    [
-    2.149,
+    1.641,
     "Two nonmetals, so it's molecular."
    ],
    [
-    5.258,
+    4.05,
     "Use prefixes, and no charges."
    ],
    [
-    8.463,
+    6.979,
     "Mono, di, tri, tetra, penta, hexa."
    ],
    [
-    13.856,
+    11.289,
     "There's one nitrogen, and the first element never gets mono."
    ],
    [
-    18.24,
+    15.013,
     "Three fluorines: tri, plus fluoride."
    ],
    [
-    22.379,
+    18.359,
     "Nitrogen trifluoride."
    ]
   ]
  },
  "q3": {
-  "dur": 4.833,
+  "dur": 3.36,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.133,
     "Same pattern, new compound."
    ]
   ]
  },
  "wrap": {
-  "dur": 24.753,
+  "dur": 22.536,
   "marks": {
-   "w1": 1.514,
-   "w2": 6.428,
-   "w3": 12.582,
-   "w4": 15.871,
-   "end": 21.894
+   "w1": 1.029,
+   "w2": 5.781,
+   "w3": 11.406,
+   "w4": 14.805,
+   "end": 20.352
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "To sum up."
    ],
    [
-    1.514,
+    1.029,
     "For an ionic compound, name the metal, then the negative ion."
    ],
    [
-    6.428,
+    5.781,
     "A metal that can have more than one charge, like iron or copper, gets a Roman numeral."
    ],
    [
-    12.582,
+    11.406,
     "Find that charge by making the total zero."
    ],
    [
-    15.871,
+    14.805,
     "For a molecular compound, use prefixes, with no mono on the first element."
    ],
    [
-    21.894,
+    20.352,
     "Now try the chapter practice."
    ]
   ]
  },
  "final1": {
-  "dur": 3.944,
+  "dur": 3.264,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Chapter practice."
    ],
    [
-    1.899,
+    1.51,
     "Name three more."
    ]
   ]
  },
  "finish": {
-  "dur": 4.343,
+  "dur": 3.048,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Well done."
    ],
    [
-    1.474,
+    1.081,
     "That's the end of chapter six."
    ]
   ]

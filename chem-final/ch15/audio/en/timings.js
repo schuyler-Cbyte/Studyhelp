@@ -1,250 +1,250 @@
 window.TIMINGS = {
  "intro": {
-  "dur": 9.798,
+  "dur": 10.008,
   "marks": {
-   "sub": 5.024
+   "sub": 5.182
   },
   "cues": [
    [
-    0.0,
-    "Chapter four: the box structures for sodium and copper two plus."
+    0.104,
+    "Chapter fifteen: the box structures for sodium and copper two plus."
    ],
    [
-    5.024,
+    5.182,
     "Every orbital is a box, and every electron is an arrow."
    ]
   ]
  },
  "rules": {
-  "dur": 18.165,
+  "dur": 16.152,
   "marks": {
-   "box": 2.779,
-   "pauli": 5.103,
-   "hund": 9.562,
-   "auf": 15.126
+   "box": 2.318,
+   "pauli": 4.479,
+   "hund": 8.177,
+   "auf": 13.529
   },
   "cues": [
    [
-    0.0,
+    0.169,
     "Three rules from your course slides."
    ],
    [
-    2.779,
+    2.318,
     "One box is one orbital."
    ],
    [
-    5.103,
+    4.479,
     "It holds at most two electrons, with opposite spins."
    ],
    [
-    9.562,
+    8.177,
     "In a set of equal boxes, put one electron in each box before pairing any."
    ],
    [
-    15.126,
+    13.529,
     "And fill the lowest energy first."
    ]
   ]
  },
  "sodium": {
-  "dur": 26.807,
+  "dur": 23.016,
   "marks": {
-   "s1": 2.809,
-   "s2": 5.143,
-   "p2": 7.413,
-   "s3": 13.391,
-   "count": 16.975,
-   "single": 22.294
+   "s1": 2.5,
+   "s2": 4.388,
+   "p2": 6.315,
+   "s3": 11.367,
+   "count": 14.206,
+   "single": 18.763
   },
   "cues": [
    [
-    0.0,
+    0.117,
     "Sodium has eleven electrons."
    ],
    [
-    2.809,
+    2.5,
     "One s: a pair."
    ],
    [
-    5.143,
+    4.388,
     "Two s: a pair."
    ],
    [
-    7.413,
+    6.315,
     "Two p: six electrons."
    ],
    [
-    10.317,
+    8.815,
     "One in each box, then the pairs."
    ],
    [
-    13.391,
+    11.367,
     "Three s gets the last one, by itself."
    ],
    [
-    16.975,
+    14.206,
     "Two, plus two, plus six, plus one: eleven."
    ],
    [
-    22.294,
+    18.763,
     "Sodium has one unpaired electron, in three s."
    ]
   ]
  },
  "q1": {
-  "dur": 4.269,
+  "dur": 3.336,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.146,
     "Sodium's three s box."
    ]
   ]
  },
  "copper-ion": {
-  "dur": 26.963,
+  "dur": 25.032,
   "marks": {
-   "cu": 2.174,
-   "ion": 8.438,
-   "res": 14.936,
-   "same": 18.995
+   "cu": 1.966,
+   "ion": 7.643,
+   "res": 13.919,
+   "same": 17.331
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "Now copper two plus."
    ],
    [
-    2.174,
+    1.966,
     "Copper has twenty-nine electrons: argon, four s two, three d nine."
    ],
    [
-    8.438,
+    7.643,
     "Two plus means two electrons are gone, and they leave from the highest shell first: four s."
    ],
    [
-    14.936,
+    13.919,
     "So copper two plus is argon, three d nine."
    ],
    [
-    18.995,
+    17.331,
     "If your periodic table shows copper as four s one, three d ten, you still get three d nine for the ion."
    ]
   ]
  },
  "copper-boxes": {
-  "dur": 21.299,
+  "dur": 20.424,
   "marks": {
-   "ar": 1.599,
-   "s4": 5.263,
-   "d": 7.867,
-   "count": 14.391,
-   "unp": 17.3
+   "ar": 1.185,
+   "s4": 5.065,
+   "d": 7.669,
+   "count": 13.997,
+   "unp": 16.758
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "Now draw it."
    ],
    [
-    1.599,
+    1.185,
     "Argon's eighteen inner electrons are written as argon."
    ],
    [
-    5.263,
+    5.065,
     "The four s box is empty now."
    ],
    [
-    7.867,
+    7.669,
     "Three d gets nine electrons: one in each of the five boxes, then four more to pair up."
    ],
    [
-    14.391,
+    13.997,
     "Four pairs and one single make nine."
    ],
    [
-    17.3,
+    16.758,
     "So copper two plus has one unpaired electron."
    ]
   ]
  },
  "q2": {
-  "dur": 4.423,
+  "dur": 3.528,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Quick check."
    ],
    [
-    1.519,
+    1.185,
     "Count the unpaired electrons."
    ]
   ]
  },
  "wrap": {
-  "dur": 21.299,
+  "dur": 20.112,
   "marks": {
-   "w1": 1.514,
-   "w2": 7.677,
-   "w3": 13.336,
-   "end": 18.44
+   "w1": 1.029,
+   "w2": 7.161,
+   "w3": 12.982,
+   "end": 17.852
   },
   "cues": [
    [
-    0.0,
+    0.104,
     "To sum up."
    ],
    [
-    1.514,
+    1.029,
     "Write the configuration first."
    ],
    [
-    4.108,
+    3.464,
     "For an ion, add or remove electrons."
    ],
    [
-    7.677,
+    7.161,
     "Draw one box per orbital: s gets one, p three, d five."
    ],
    [
-    13.336,
+    12.982,
     "Put single electrons in first, then pair them with opposite spins."
    ],
    [
-    18.44,
+    17.852,
     "Now try the chapter practice."
    ]
   ]
  },
  "final1": {
-  "dur": 5.368,
+  "dur": 3.96,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Chapter practice."
    ],
    [
-    1.899,
+    1.562,
     "Iron three plus, and oxygen."
    ]
   ]
  },
  "finish": {
-  "dur": 4.228,
+  "dur": 2.976,
   "marks": {},
   "cues": [
    [
-    0.0,
+    0.104,
     "Well done."
    ],
    [
-    1.474,
+    1.068,
     "That's the end of chapter four."
    ]
   ]
