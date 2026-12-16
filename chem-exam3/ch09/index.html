@@ -67,7 +67,7 @@ const BEATS = [
     build: choice([[fm('Zn^2+(aq) + 2H^+(aq) → Zn^2+(aq) + H2(g)')], [fm('Zn(s) + 2Cl^-(aq) → ZnCl2(aq)')], [fm('Zn(s) + 2H^+(aq) → Zn^2+(aq) + H2(g)')]], 2, 'Zinc is solid on the left, so it stays whole. Chloride is the spectator.', ['Zn starts as a solid, so it stays whole on the left.', 'Chloride is the spectator here.']),
   }, {
     id: 'x-d3', prompt: ['What do you do with CaCO₃(s) on the left when you write the complete ionic equation?'],
-    build: choice([['Write it as Ca²⁺ and CO₃²⁻'], ['Leave it whole as CaCO₃(s)'], ['Cross it out as a spectator']], 1, 'Solids stay whole in all three equations.', ['Only aqueous compounds split.', null, 'It reacts, so it is not a spectator.']),
+    build: choice([['Write it as Ca²⁺ and CO₃²⁻'], ['Leave it whole as CaCO₃(s)'], ['Cross it out as a spectator']], 1, 'Solids stay whole in all three equations.', ['Only aqueous ionic compounds and strong acids split.', null, 'It reacts, so it is not a spectator.']),
   }], done, 'Last section') }],
   ['finish', 'Finished', () => { panel(0); }, { ask: finishCard }],
 ].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));

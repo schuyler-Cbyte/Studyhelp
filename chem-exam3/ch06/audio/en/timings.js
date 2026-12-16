@@ -90,31 +90,31 @@ window.TIMINGS = {
   ]
  },
  "rule": {
-  "dur": 20.352,
+  "dur": 21.408,
   "marks": {
-   "split": 5.586,
-   "stay": 10.026,
-   "left": 13.594
+   "split": 6.016,
+   "stay": 11.628,
+   "left": 15.0
   },
   "cues": [
    [
-    0.091,
+    0.104,
     "Now, the solid on the left."
    ],
    [
-    1.784,
+    2.083,
     "Here's the whole rule, and it works on both sides of the arrow."
    ],
    [
-    5.586,
-    "Only aqueous ionic compounds split into ions."
+    6.016,
+    "Only aqueous ionic compounds and strong acids split into ions."
    ],
    [
-    10.026,
+    11.628,
     "Solids, liquids and gases stay whole."
    ],
    [
-    13.594,
+    15.0,
     "So a solid on the left is written just as it is in all three equations, and it isn't a spectator."
    ]
   ]
@@ -235,12 +235,12 @@ window.TIMINGS = {
   ]
  },
  "wrap": {
-  "dur": 16.272,
+  "dur": 18.024,
   "marks": {
-   "w1": 1.003,
-   "w2": 5.221,
-   "w3": 8.112,
-   "w4": 12.279
+   "w1": 0.977,
+   "w2": 5.339,
+   "w3": 9.974,
+   "w4": 13.971
   },
   "cues": [
    [
@@ -248,19 +248,19 @@ window.TIMINGS = {
     "To sum up."
    ],
    [
-    1.003,
+    0.977,
     "Check the activity series first: higher replaces lower."
    ],
    [
-    5.221,
-    "Only aqueous ionic compounds split."
+    5.339,
+    "Only aqueous ionic compounds and strong acids split."
    ],
    [
-    8.112,
+    9.974,
     "A solid on the left stays whole, in all three equations."
    ],
    [
-    12.279,
+    13.971,
     "Cancel only terms that are identical, including their state."
    ]
   ]

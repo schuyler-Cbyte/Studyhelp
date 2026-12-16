@@ -81,7 +81,7 @@ const BEATS = [
   }],
   ['wrap', 'The recipe', (m) => { const p = panel(0); wrapList(p, m, [['Balance the equation.', 'w1'], ['Run a chain from each reactant to the same product.', 'w2'], ['The smaller answer is your product and marks the limiting reactant.', 'w3'], ['Limiting → excess used.  Then start − used = left.', 'w4']], 250, 130, 32); }],
   ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
-    id: 'p-set2', prompt: [`${fm('2NBr3 + 3NaOH → N2 + 3NaBr + 3HOBr')}. Start: 50.0 g ${fm('NBr3')}, 10.0 g NaOH.`],
+    id: 'p-set2', prompt: [`${fm('2NBr3 + 3NaOH → N2 + 3NaBr + 3HOBr')}. Start: 50.0 g ${fm('NBr3')}, 10.0 g NaOH. Molar masses: 253.71, 40.00, 28.02 g/mol.`],
     build: blanks([
       ansRow('N2 from NBr3', '2.76', 'g', 2.761, '50.0 ÷ 253.71 × (1/2) × 28.02 = 2.76 g.', 'Run the chain from NBr₃: ÷ 253.71, × 1/2, × 28.02.'),
       ansRow('N2 from NaOH', '2.34', 'g', 2.335, '10.0 ÷ 40.00 × (1/3) × 28.02 = 2.34 g. This is smaller, so NaOH is limiting.', 'Run the chain from NaOH: ÷ 40.00, × 1/3, × 28.02.'),

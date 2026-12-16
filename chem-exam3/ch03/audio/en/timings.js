@@ -95,11 +95,11 @@ window.TIMINGS = {
   ]
  },
  "map": {
-  "dur": 22.392,
+  "dur": 20.472,
   "marks": {
-   "a": 7.461,
-   "b": 10.755,
-   "c": 13.932
+   "a": 7.539,
+   "b": 10.677,
+   "c": 13.789
   },
   "cues": [
    [
@@ -107,28 +107,28 @@ window.TIMINGS = {
     "Now the road map."
    ],
    [
-    1.328,
+    1.302,
     "You can't jump straight from grams of one thing to grams of another."
    ],
    [
-    5.69,
+    5.677,
     "There are three bridges."
    ],
    [
-    7.461,
+    7.539,
     "Grams to moles, using molar mass."
    ],
    [
-    10.755,
+    10.677,
     "Moles to moles, using the coefficients."
    ],
    [
-    13.932,
+    13.789,
     "Then moles back to grams."
    ],
    [
-    15.846,
-    "Every bridge is a fraction that equals one, written so the old unit cancels."
+    15.625,
+    "Every bridge is a fraction, written so the old unit cancels."
    ]
   ]
  },

@@ -43,7 +43,7 @@ const BEATS = [
     const p = panel(0);
     tx(p, 'splits into ions', 400, 150, m('split'), { size: 38, fill: COL.task, anchor: 'middle', weight: 700 });
     tx(p, 'stays whole', 1160, 150, m('stay'), { size: 38, fill: COL.good, anchor: 'middle', weight: 700 });
-    ['CuSO4(aq)', 'NaCl(aq)', 'CaCl2(aq)'].forEach((s, i) => eqn(p, s, 400, 270 + i * 110, m('split', .4 + i * .3), { size: 52 }));
+    ['CuSO4(aq)', 'NaCl(aq)', 'HCl(aq)'].forEach((s, i) => eqn(p, s, 400, 270 + i * 110, m('split', .4 + i * .3), { size: 52 }));
     ['Zn(s)', 'CaCO3(s)', 'H2O(l)', 'CO2(g)'].forEach((s, i) => eqn(p, s, 1160, 270 + i * 95, m('stay', .3 + i * .3), { size: 52 }));
     path(p, 'M780 130V640', { stroke: COL.faint, 'stroke-width': 2 });
     note(p, 'A solid on the left: write it the same way in all three equations.', m('left'), 730, 800, 36);
@@ -79,7 +79,7 @@ const BEATS = [
     build: choice([[fm('Mg^2+(aq) + 2H^+(aq) → Mg^2+(aq) + H2(g)')], [fm('Mg(s) + 2H^+(aq) → Mg^2+(aq) + H2(g)')], [fm('Mg(s) + 2Cl^-(aq) → MgCl2(aq)')]], 1,
       'Chloride is the spectator. Mg(s) stays whole, and H₂ gas stays whole.', ['Mg starts as a solid, so it is not written as an ion on the left.', null, 'Chloride is the spectator here, so it drops out.']),
   }], done) }],
-  ['wrap', 'Summary', (m) => { const p = panel(0); wrapList(p, m, [['Activity series first: higher replaces lower.', 'w1'], ['Only aqueous ionic compounds split.', 'w2'], ['A solid on the left stays whole in all three equations.', 'w3'], ['Cancel only identical terms, state included.', 'w4']]); }],
+  ['wrap', 'Summary', (m) => { const p = panel(0); wrapList(p, m, [['Activity series first: higher replaces lower.', 'w1'], ['Only aqueous ionic compounds and strong acids split.', 'w2'], ['A solid on the left stays whole in all three equations.', 'w3'], ['Cancel only identical terms, state included.', 'w4']]); }],
   ['final1', PRACT, () => { panel(0); }, { ask: done => quiz(SCREEN, [{
     id: 'p-split', prompt: ['In a complete ionic equation, does it split or stay whole?'],
     build: grid([['NaCl(aq)', 's', 'Aqueous ionic: splits.'], ['AgCl(s)', 'w', 'Solid: stays whole.'], ['Zn(s)', 'w', 'Solid: stays whole.'], ['H2O(l)', 'w', 'Liquid: stays whole.'], ['CO2(g)', 'w', 'Gas: stays whole.'], ['CuSO4(aq)', 's', 'Aqueous ionic: splits into Cu²⁺ and SO₄²⁻.'], ['CaCO3(s)', 'w', 'Solid: stays whole, even with a polyatomic ion.'], ['Zn(NO3)2(aq)', 's', 'Aqueous ionic: splits into Zn²⁺ and 2 NO₃⁻.']]

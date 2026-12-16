@@ -7,6 +7,21 @@
   ],
   "books": [
     {
+      "slug": "chem-final",
+      "title": "Chem Final",
+      "subtitle": "The final topics: sig figs, dimensional analysis, balancing, naming and formulas, the ten polyatomic ions, electron configurations and box diagrams, limiting reactant and leftover, and solution stoichiometry, with a new sig figs chapter and a final practice set",
+      "status": "Pilot / in review",
+      "href": "chem-final/",
+      "chapters": {
+        "available": 19,
+        "planned": 19
+      },
+      "note": "Gathers the best chapters from your other chem guides into one path, so Next stays in the final. New here: sig figs (standard rules; check against your notes) and the final practice. Confirm the final date: your notes list Dec 17, and one schedule line says Dec 15.",
+      "updated": "2026-12-15",
+      "testDate": "2026-12-17",
+      "hue": "#f0b45a"
+    },
+    {
       "slug": "chem-exam4",
       "title": "Chem Exam 4",
       "subtitle": "Gases and solutions in 11 chapters: units and STP, the gas laws, PV = nRT, Dalton and gas over water, kinetic molecular theory, gas and solution stoichiometry, molarity, dilution, colligative properties, neutralization and a practice exam",

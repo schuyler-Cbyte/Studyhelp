@@ -56,22 +56,22 @@ window.TIMINGS = {
   ]
  },
  "chart": {
-  "dur": 33.528,
+  "dur": 34.68,
   "marks": {
    "po4": 1.224,
-   "po3": 4.492,
-   "so4": 6.992,
-   "so3": 10.469,
-   "co3": 14.219,
-   "oh": 17.891,
-   "no3": 20.977,
-   "no2": 24.596,
-   "cn": 27.904,
-   "nh4": 30.547
+   "po3": 4.297,
+   "so4": 7.656,
+   "so3": 11.198,
+   "co3": 14.896,
+   "oh": 18.633,
+   "no3": 21.667,
+   "no2": 25.469,
+   "cn": 28.464,
+   "nh4": 31.172
   },
   "cues": [
    [
-    0.117,
+    0.104,
     "Here's your chart."
    ],
    [
@@ -79,50 +79,51 @@ window.TIMINGS = {
     "Phosphate, P O four, three minus."
    ],
    [
-    4.492,
-    "Phosphite, P O three."
+    4.297,
+    "Phosphite, P O three, two minus."
    ],
    [
-    6.992,
+    7.656,
     "Sulfate, S O four, two minus."
    ],
    [
-    10.469,
+    11.198,
     "Sulfite, S O three, two minus."
    ],
    [
-    14.219,
+    14.896,
     "Carbonate, C O three, two minus."
    ],
    [
-    17.891,
+    18.633,
     "Hydroxide, O H, one minus."
    ],
    [
-    20.977,
+    21.667,
     "Nitrate, N O three, one minus."
    ],
    [
-    24.596,
+    25.469,
     "Nitrite, N O two, one minus."
    ],
    [
-    27.904,
+    28.464,
     "Cyanide, C N, one minus."
    ],
    [
-    30.547,
+    31.172,
     "And ammonium, N H four, one plus."
    ]
   ]
  },
  "ate": {
-  "dur": 20.304,
+  "dur": 27.168,
   "marks": {
-   "n": 3.073,
-   "s": 7.175,
-   "p": 10.925,
-   "rule": 14.115
+   "n": 3.268,
+   "s": 7.37,
+   "p": 11.25,
+   "rule": 14.466,
+   "exc": 20.677
   },
   "cues": [
    [
@@ -130,53 +131,28 @@ window.TIMINGS = {
     "You don't have to memorize ten separate things."
    ],
    [
-    3.073,
+    3.268,
     "Look at nitrate."
    ],
    [
-    4.336,
+    4.544,
     "Pull off one oxygen and you get nitrite."
    ],
    [
-    7.175,
+    7.37,
     "Sulfate loses one oxygen and becomes sulfite."
    ],
    [
-    10.925,
+    11.25,
     "Phosphate loses one and becomes phosphite."
    ],
    [
-    14.115,
-    "So, ate has the extra oxygen, ite has one fewer, and the charge stays the same."
-   ]
-  ]
- },
- "phos": {
-  "dur": 18.912,
-  "marks": {
-   "note": 1.25,
-   "ask": 11.276
-  },
-  "cues": [
-   [
-    0.104,
-    "One thing to check."
+    14.466,
+    "So, ate has the extra oxygen, and ite has one fewer."
    ],
    [
-    1.25,
-    "Your chart writes phosphite with a two minus charge."
-   ],
-   [
-    4.401,
-    "Standard chemistry references give it three minus, the same as phosphate, which fits the pattern you just saw."
-   ],
-   [
-    11.276,
-    "This book uses three minus, and it never grades you on that charge."
-   ],
-   [
-    15.872,
-    "Ask your teacher which one the exam expects."
+    18.997,
+    "The charge stays the same, with one exception to remember: phosphate is three minus, but phosphite is two minus."
    ]
   ]
  },
@@ -195,12 +171,12 @@ window.TIMINGS = {
   ]
  },
  "charges": {
-  "dur": 21.768,
+  "dur": 19.104,
   "marks": {
-   "pos": 1.719,
-   "m1": 5.456,
-   "m2": 11.133,
-   "m3": 15.404
+   "pos": 1.758,
+   "m1": 5.573,
+   "m2": 11.042,
+   "m3": 16.133
   },
   "cues": [
    [
@@ -208,24 +184,20 @@ window.TIMINGS = {
     "Now sort them by charge."
    ],
    [
-    1.719,
+    1.758,
     "Only one is positive: ammonium, plus one."
    ],
    [
-    5.456,
+    5.573,
     "The one minus group: nitrate, nitrite, cyanide and hydroxide."
    ],
    [
-    11.133,
-    "The two minus group: sulfate, sulfite and carbonate."
+    11.042,
+    "The two minus group: sulfate, sulfite, carbonate and phosphite."
    ],
    [
-    15.404,
-    "And the three minus group: phosphate and phosphite."
-   ],
-   [
-    19.297,
-    "If it has a P in it, think three."
+    16.133,
+    "And only phosphate is three minus."
    ]
   ]
  },
@@ -244,12 +216,12 @@ window.TIMINGS = {
   ]
  },
  "wrap": {
-  "dur": 16.032,
+  "dur": 18.144,
   "marks": {
-   "w1": 0.99,
-   "w2": 5.69,
-   "w3": 9.466,
-   "w4": 11.979
+   "w1": 1.029,
+   "w2": 5.964,
+   "w3": 11.263,
+   "w4": 14.076
   },
   "cues": [
    [
@@ -257,19 +229,19 @@ window.TIMINGS = {
     "To sum up."
    ],
    [
-    0.99,
+    1.029,
     "A polyatomic ion moves as one unit with one charge."
    ],
    [
-    5.69,
-    "Ate has one more oxygen than ite, with the same charge."
+    5.964,
+    "Ate has one more oxygen than ite, with the same charge, except for phosphite."
    ],
    [
-    9.466,
+    11.263,
     "Ammonium is the only positive one."
    ],
    [
-    11.979,
+    14.076,
     "Cover the chart and say all ten from memory before the test."
    ]
   ]

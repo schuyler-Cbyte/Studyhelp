@@ -5,6 +5,12 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 .card.side .blanks .bline { flex-wrap: wrap; line-height: 46px; }
 .card.side .blanks .brow { padding: 2px 0; }
 .card.side .blanks .box { height: 42px; padding-top: 0; padding-bottom: 0; }
+/* Bottom cards stack the prompt over the answers and grow upward, so wide fonts can never squeeze the prompt or push the answers away. */
+.card.band { top: auto !important; bottom: 14px; max-height: 500px; overflow: auto; min-height: 0; padding-top: 16px; padding-bottom: 16px;
+  grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "pic head" "pic body" "pic fb" "pic acts"; row-gap: 10px; align-items: start; background: #22322d; }
+.card.band .mascot { align-self: center; }
+.card.band .head { align-self: start; }
+.card.side { background: #22322d; }
 ` }));
 
 // 'SO4^2-' → 'SO₄²⁻', '2(NH4)3PO4(aq)' → '2(NH₄)₃PO₄(aq)'. A leading coefficient stays full size.

@@ -192,7 +192,7 @@ window.TIMINGS = {
   ]
  },
  "final1": {
-  "dur": 5.76,
+  "dur": 5.88,
   "marks": {},
   "cues": [
    [
@@ -200,8 +200,8 @@ window.TIMINGS = {
     "Chapter practice."
    ],
    [
-    1.536,
-    "Questions two, four, five and eleven from your worksheet."
+    1.523,
+    "Questions two, four, seven and eleven from your worksheet."
    ]
   ]
  },
